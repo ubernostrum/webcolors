@@ -18,8 +18,9 @@ import webcolors
         ("#fff", "white"),
         ("#000080", "navy"),
         ("#daa520", "goldenrod"),
+        ("#663399", "rebeccapurple"),
     ],
-    ids=["white-six-digit", "white-three-digit", "navy", "goldenrod"],
+    ids=["white-six-digit", "white-three-digit", "navy", "goldenrod", "rebeccapurple"],
 )
 def test_hex_to_name(hex_value: str, name: str):
     """
@@ -199,8 +200,13 @@ def test_rgb_to_rgb_percent(
 
 @pytest.mark.parametrize(
     ["name", "hex_value"],
-    [("white", "#ffffff"), ("navy", "#000080"), ("goldenrod", "#daa520")],
-    ids=["white", "navy", "goldenrod"],
+    [
+        ("white", "#ffffff"),
+        ("navy", "#000080"),
+        ("goldenrod", "#daa520"),
+        ("rebeccapurple", "#663399"),
+    ],
+    ids=["white", "navy", "goldenrod", "rebeccapurple"],
 )
 def test_name_to_hex(name: str, hex_value: str):
     """
@@ -210,8 +216,22 @@ def test_name_to_hex(name: str, hex_value: str):
     assert hex_value == webcolors.name_to_hex(name)
 
 
+def test_name_to_hex_css4():
+    """
+    The name introduced in CSS Color Level 4 is available with an explicit spec.
+
+    """
+    assert "#663399" == webcolors.name_to_hex("rebeccapurple", spec="css4")
+
+
 @pytest.mark.parametrize(
-    ["name", "spec"], [("goldenrod", "html4"), ("glue", "css21"), ("breen", "css3")]
+    ["name", "spec"],
+    [
+        ("goldenrod", "html4"),
+        ("glue", "css21"),
+        ("breen", "css3"),
+        ("rebeccapurple", "css3"),
+    ],
 )
 def test_name_to_hex_unnamed(name: str, spec: str):
     """
@@ -472,8 +492,9 @@ def test_spelling_variants_percent(value: webcolors.PercentTuple, name: str):
         (webcolors.CSS2, webcolors._definitions._CSS2_NAMES_TO_HEX),
         (webcolors.CSS21, webcolors._definitions._CSS21_NAMES_TO_HEX),
         (webcolors.CSS3, webcolors._definitions._CSS3_NAMES_TO_HEX),
+        ("css4", webcolors._definitions._CSS4_NAMES_TO_HEX),
     ],
-    ids=["html4", "css2", "css21", "css3"],
+    ids=["html4", "css2", "css21", "css3", "css4"],
 )
 def test_names_valid(spec: str, mapping: dict):
     """
@@ -481,6 +502,14 @@ def test_names_valid(spec: str, mapping: dict):
 
     """
     assert webcolors.names(spec) == list(sorted(mapping.keys()))
+
+
+def test_names_default_spec():
+    """
+    The default list of valid color names is the CSS3 list.
+
+    """
+    assert webcolors.names() == webcolors.names(webcolors.CSS3)
 
 
 @pytest.mark.parametrize("spec", ["CSS0", "HTML12", "random"])
