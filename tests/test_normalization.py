@@ -90,6 +90,7 @@ def test_normalize_integer_triplet(
         ("250%", "100%"),
         ("85.49%", "85.49%"),
         ("-0%", "0%"),
+        ("-0.0%", "0%"),
     ],
     ids=[
         "min",
@@ -99,6 +100,7 @@ def test_normalize_integer_triplet(
         "clipped-to-max",
         "floating-point",
         "negative-zero",
+        "negative-zero-float",
     ],
 )
 def test_normalize_percent_rgb(raw: str, normalized: str):
@@ -130,3 +132,33 @@ def test_normalize_percent_triplet(
     result = webcolors.normalize_percent_triplet(triplet)
     assert isinstance(result, webcolors.PercentRGB)
     assert normalized == result
+
+
+@pytest.mark.parametrize(
+    "raw",
+    [True, False],
+    ids=["true", "false"],
+)
+def test_normalize_integer_rgb_rejects_bool(raw: bool):
+    """
+    Integer normalization rejects boolean values.
+
+    """
+    # pylint: disable=protected-access
+    with pytest.raises(ValueError, match="not a valid integer RGB value"):
+        webcolors._normalization._normalize_integer_rgb(raw)
+
+
+@pytest.mark.parametrize(
+    "raw",
+    ["50", "50%garbage", "50% ", "NaN%", "inf%"],
+    ids=["missing-percent", "trailing-garbage", "trailing-space", "nan", "inf"],
+)
+def test_normalize_percent_rgb_invalid(raw: str):
+    """
+    Percent normalization rejects malformed or non-finite values.
+
+    """
+    # pylint: disable=protected-access
+    with pytest.raises(ValueError, match="not a valid percent RGB value"):
+        webcolors._normalization._normalize_percent_rgb(raw)

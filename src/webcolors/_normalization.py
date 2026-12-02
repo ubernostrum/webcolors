@@ -5,6 +5,8 @@ Normalization utilities for color values.
 
 # SPDX-License-Identifier: BSD-3-Clause
 
+import math
+
 from ._definitions import _HEX_COLOR_RE
 from ._types import IntegerRGB, IntTuple, PercentRGB, PercentTuple
 
@@ -58,6 +60,8 @@ def _normalize_integer_rgb(value: int) -> int:
     range (0-255, inclusive).
 
     """
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise ValueError(f'"{value}" is not a valid integer RGB value.')
     return 0 if value < 0 else 255 if value > 255 else value
 
 
@@ -91,10 +95,17 @@ def _normalize_percent_rgb(value: str) -> str:
     range (0%-100%, inclusive).
 
     """
-    value = value.split("%")[0]
-    percent = float(value) if "." in value else int(value)
+    if not isinstance(value, str) or not value.endswith("%"):
+        raise ValueError(f'"{value}" is not a valid percent RGB value.')
+    raw = value[:-1]
+    try:
+        percent = float(raw) if "." in raw or raw.lower() in ("nan", "inf", "+inf", "-inf") else int(raw)
+    except ValueError as exc:
+        raise ValueError(f'"{value}" is not a valid percent RGB value.') from exc
+    if not math.isfinite(percent):
+        raise ValueError(f'"{value}" is not a valid percent RGB value.')
 
-    return "0%" if percent < 0 else "100%" if percent > 100 else f"{percent}%"
+    return "0%" if percent <= 0 else "100%" if percent > 100 else f"{percent}%"
 
 
 def normalize_percent_triplet(rgb_triplet: PercentTuple) -> PercentRGB:
