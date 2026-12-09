@@ -23,7 +23,7 @@ from ._conversion import (
     rgb_to_name,
     rgb_to_rgb_percent,
 )
-from ._definitions import CSS2, CSS3, CSS21, HTML4, names
+from ._definitions import CSS2, CSS3, CSS4, CSS21, HTML4, names
 from ._html5 import (
     html5_parse_legacy_color,
     html5_parse_simple_color,
@@ -41,6 +41,7 @@ __all__ = [
     "CSS2",
     "CSS21",
     "CSS3",
+    "CSS4",
     "name_to_hex",
     "name_to_rgb",
     "name_to_rgb_percent",

@@ -274,7 +274,7 @@ _names_to_hex = {
     CSS2: _CSS2_NAMES_TO_HEX,
     CSS21: _CSS21_NAMES_TO_HEX,
     CSS3: _CSS3_NAMES_TO_HEX,
-    CSS4: _CSS3_NAMES_TO_HEX,
+    CSS4: _CSS4_NAMES_TO_HEX,
 }
 
 _hex_to_names = {

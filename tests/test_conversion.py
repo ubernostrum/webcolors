@@ -198,6 +198,19 @@ def test_rgb_to_rgb_percent(
 
 
 @pytest.mark.parametrize(
+    "spec",
+    [webcolors.HTML4, webcolors.CSS2, webcolors.CSS21, webcolors.CSS3, webcolors.CSS4],
+)
+def test_names_resolve(spec: str):
+    """
+    All valid names in all supported specs can be resolved by name conversion.
+
+    """
+    for name in webcolors.names(spec):
+        webcolors.name_to_hex(name, spec)
+
+
+@pytest.mark.parametrize(
     ["name", "hex_value"],
     [("white", "#ffffff"), ("navy", "#000080"), ("goldenrod", "#daa520")],
     ids=["white", "navy", "goldenrod"],
