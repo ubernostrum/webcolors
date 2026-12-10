@@ -91,8 +91,14 @@ def _normalize_percent_rgb(value: str) -> str:
     range (0%-100%, inclusive).
 
     """
+    if value.count("%") != 1 or not value.endswith("%"):
+        raise ValueError(f"{value} is not a valid percentage color value.")
     value = value.split("%")[0]
-    percent = float(value) if "." in value else int(value)
+
+    try:
+        percent = float(value) if "." in value else int(value)
+    except ValueError as exc:
+        raise ValueError(f"{value} is not a valid percentage color value.") from exc
 
     return "0%" if percent < 0 else "100%" if percent > 100 else f"{percent}%"
 

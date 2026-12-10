@@ -81,6 +81,27 @@ def test_normalize_integer_triplet(
 
 
 @pytest.mark.parametrize(
+    "value",
+    ["50", "%50", "50%50%", "50%%", "50a%", "50.a%"],
+    ids=[
+        "no-percent",
+        "no-ending-percent",
+        "multiple-percent",
+        "multiple-at-end",
+        "non-numeric",
+        "non-float",
+    ],
+)
+def test_normalize_percent_rgb_invalid(value: str):
+    """
+    Invalid percentage values are rejected by percent normalization.
+
+    """
+    with pytest.raises(ValueError, match="not a valid percentage color value"):
+        webcolors._normalization._normalize_percent_rgb(value)
+
+
+@pytest.mark.parametrize(
     ["raw", "normalized"],
     [
         ("0%", "0%"),
