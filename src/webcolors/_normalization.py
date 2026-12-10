@@ -93,7 +93,7 @@ def _normalize_percent_rgb(value: str) -> str:
     """
     if value.count("%") != 1 or not value.endswith("%"):
         raise ValueError(f"{value} is not a valid percentage color value.")
-    value = value.split("%")[0]
+    value = value[:-1]
 
     try:
         percent = float(value) if "." in value else int(value)
