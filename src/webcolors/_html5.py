@@ -148,19 +148,22 @@ def html5_parse_legacy_color(value: str) -> HTML5SimpleColor:
         raise ValueError("HTML5 legacy color parsing forbids empty string as a value.")
 
     # 3. Strip leading and trailing ASCII whitespace from input.
-    value = value.strip()
+    value = value.strip("\t\n\f\r ")
 
     # 4. If input is an ASCII case-insensitive match for the string "transparent", then
     #    return an error.
-    if value.lower() == "transparent":
-        raise ValueError('HTML5 legacy color parsing forbids "transparent" as a value.')
+    if value.isascii():
+        if value.lower() == "transparent":
+            raise ValueError(
+                'HTML5 legacy color parsing forbids "transparent" as a value.'
+            )
 
-    # 5. If input is an ASCII case-insensitive match for one of the named colors, then
-    #    return the simple color corresponding to that keyword.
-    #
-    #    Note: CSS2 System Colors are not recognized.
-    if keyword_hex := _CSS3_NAMES_TO_HEX.get(value.lower()):
-        return html5_parse_simple_color(keyword_hex)
+        # 5. If input is an ASCII case-insensitive match for one of the named colors,
+        #    then return the simple color corresponding to that keyword.
+        #
+        #    Note: CSS2 System Colors are not recognized.
+        if keyword_hex := _CSS3_NAMES_TO_HEX.get(value.lower()):
+            return html5_parse_simple_color(keyword_hex)
 
     # 6. If input's code point length is four, and the first character in input is
     #    U+0023 (#), and the last three characters of input are all ASCII hex digits,
