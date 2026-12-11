@@ -23,7 +23,12 @@ from ._types import HTML5SimpleColor, IntTuple
 
 def html5_parse_simple_color(value: str) -> HTML5SimpleColor:
     """
-    Apply the HTML5 simple color parsing algorithm.
+    Apply the former HTML5 simple color parsing algorithm.
+
+    Note that this algorithm has been removed from more recent drafts of the HTML5
+    specification, and only the legacy color parsing algorithm remains in HTML5. This
+    implementation is kept for compatibility reasons, but may be deprecated and removed
+    in a future release.
 
     Examples:
 
@@ -84,7 +89,12 @@ def html5_parse_simple_color(value: str) -> HTML5SimpleColor:
 
 def html5_serialize_simple_color(simple_color: IntTuple) -> str:
     """
-    Apply the HTML5 simple color serialization algorithm.
+    Apply the former HTML5 simple color serialization algorithm.
+
+    Note that this algorithm has been removed from more recent drafts of HTML5, and
+    color serialization is now delegated to the CSS Color Module. This implementation of
+    the former HTML5 algorithm is kept for compatibility reasons, but may be deprecated
+    and removed in a future release.
 
     Examples:
 
@@ -137,83 +147,81 @@ def html5_parse_legacy_color(value: str) -> HTML5SimpleColor:
        empty string, or when it is precisely the string ``"transparent"``.
 
     """
-    # 1. Let input be the string being parsed.
     if not isinstance(value, str):
         raise ValueError(
             "HTML5 legacy color parsing requires a Unicode string as input."
         )
 
-    # 2. If input is the empty string, then return an error.
+    # 1. If input is the empty string, then return failure.
     if value == "":
         raise ValueError("HTML5 legacy color parsing forbids empty string as a value.")
 
-    # 3. Strip leading and trailing ASCII whitespace from input.
+    # 2. Strip leading and trailing ASCII whitespace from input.
     value = value.strip("\t\n\f\r ")
 
-    # 4. If input is an ASCII case-insensitive match for the string "transparent", then
-    #    return an error.
+    # 3. If input is an ASCII case-insensitive match for "transparent", then return
+    #    failure.
     if value.isascii():
         if value.lower() == "transparent":
             raise ValueError(
                 'HTML5 legacy color parsing forbids "transparent" as a value.'
             )
 
-        # 5. If input is an ASCII case-insensitive match for one of the named colors,
-        #    then return the simple color corresponding to that keyword.
-        #
-        #    Note: CSS2 System Colors are not recognized.
+        # 4. If input is an ASCII case-insensitive match for one of the named colors,
+        #    then return the CSS color corresponding to that keyword.
         if keyword_hex := _CSS3_NAMES_TO_HEX.get(value.lower()):
-            return html5_parse_simple_color(keyword_hex)
+            return HTML5SimpleColor(
+                int(keyword_hex[1:3], 16),
+                int(keyword_hex[3:5], 16),
+                int(keyword_hex[5:7], 16),
+            )
 
-    # 6. If input's code point length is four, and the first character in input is
-    #    U+0023 (#), and the last three characters of input are all ASCII hex digits,
-    #    then:
+    # 5. If input's code point length is four, and the first character in input is
+    #    U+0023 (#), and the last three characters of input are all ASCII hex digits:
     if (
         len(value) == 4
         and value.startswith("#")
         and all(c in string.hexdigits for c in value[1:])
     ):
-        # 1. Let result be a simple color.
+        #    1. Let result be a CSS color.
         #
-        # 2. Interpret the second character of input as a hexadecimal digit; let the red
-        #    component of result be the resulting number multiplied by 17.
+        #    2. Interpret the second character of input as a hexadecimal digit; let the
+        #       red component of result be the resulting number multiplied by 17.
         #
-        # 3. Interpret the third character of input as a hexadecimal digit; let the
-        #    green component of result be the resulting number multiplied by 17.
+        #    3. Interpret the third character of input as a hexadecimal digit; let the
+        #       green component of result be the resulting number multiplied by 17.
         #
-        # 4. Interpret the fourth character of input as a hexadecimal digit; let the
-        #    blue component of result be the resulting number multiplied by 17.
+        #    4. Interpret the fourth character of input as a hexadecimal digit; let the
+        #       blue component of result be the resulting number multiplied by 17.
         result = HTML5SimpleColor(
             int(value[1], 16) * 17, int(value[2], 16) * 17, int(value[3], 16) * 17
         )
 
-        # 5. Return result.
+        #    5. Return result.
         return result
 
-    # 7. Replace any code points greater than U+FFFF in input (i.e., any characters that
-    #    are not in the basic multilingual plane) with the two-character string "00".
+    # 6. Replace any code points greater than U+FFFF in input (i.e., any characters that
+    #    are not in the basic multilingual plane) with "00".
     value = "".join("00" if ord(c) > 0xFFFF else c for c in value)
 
-    # 8. If input's code point length is greater than 128, truncate input, leaving only
+    # 7. If input's code point length is greater than 128, truncate input, leaving only
     #    the first 128 characters.
     if len(value) > 128:
         value = value[:128]
 
-    # 9. If the first character in input is a U+0023 NUMBER SIGN character (#), remove
-    #    it.
+    # 8. If the first character in input is U+0023 (#), then remove it.
     if value.startswith("#"):
         value = value[1:]
 
-    # 10. Replace any character in input that is not an ASCII hex digit with the
-    # character U+0030 DIGIT ZERO (0).
+    # 9. Replace any character in input that is not an ASCII hex digit with U+0030 (0).
     value = "".join(c if c in string.hexdigits else "0" for c in value)
 
-    # 11. While input's code point length is zero or not a multiple of three, append a
-    #     U+0030 DIGIT ZERO (0) character to input.
+    # 10. While input's code point length is zero or not a multiple of three, append
+    #     U+0030 (0) to input.
     while (len(value) == 0) or (len(value) % 3 != 0):
         value += "0"
 
-    # 12. Split input into three strings of equal code point length, to obtain three
+    # 11. Split input into three strings of equal code point length, to obtain three
     #     components. Let length be the code point length that all of those components
     #     have (one third the code point length of input).
     length = int(len(value) / 3)
@@ -221,34 +229,33 @@ def html5_parse_legacy_color(value: str) -> HTML5SimpleColor:
     green = value[length : length * 2]
     blue = value[length * 2 :]
 
-    # 13. If length is greater than 8, then remove the leading length-8 characters in
+    # 12. If length is greater than 8, then remove the leading length-8 characters in
     #     each component, and let length be 8.
     if length > 8:
         red, green, blue = (red[length - 8 :], green[length - 8 :], blue[length - 8 :])
         length = 8
 
-    # 14. While length is greater than two and the first character in each component is
-    #     a U+0030 DIGIT ZERO (0) character, remove that character and reduce length by
-    #     one.
+    # 13. While length is greater than two and the first character in each component is
+    #     U+0030 (0), remove that character and reduce length by one.
     while (length > 2) and (red[0] == "0" and green[0] == "0" and blue[0] == "0"):
         red, green, blue = (red[1:], green[1:], blue[1:])
         length -= 1
 
-    # 15. If length is still greater than two, truncate each component, leaving only the
+    # 14. If length is still greater than two, truncate each component, leaving only the
     #     first two characters in each.
     if length > 2:
         red, green, blue = (red[:2], green[:2], blue[:2])
 
-    # 16. Let result be a simple color.
+    # 15. Let result be a CSS color.
     #
-    # 17. Interpret the first component as a hexadecimal number; let the red component
+    # 16. Interpret the first component as a hexadecimal number; let the red component
     #     of result be the resulting number.
     #
-    # 18. Interpret the second component as a hexadecimal number; let the green
+    # 17. Interpret the second component as a hexadecimal number; let the green
     #     component of result be the resulting number.
     #
-    # 19. Interpret the third component as a hexadecimal number; let the blue component
+    # 18. Interpret the third component as a hexadecimal number; let the blue component
     #     of result be the resulting number.
     #
-    # 20. Return result.
+    # 19. Return result.
     return HTML5SimpleColor(int(red, 16), int(green, 16), int(blue, 16))
