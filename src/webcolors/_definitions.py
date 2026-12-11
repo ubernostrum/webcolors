@@ -6,7 +6,6 @@ Definitions of valid formats and values for colors.
 # SPDX-License-Identifier: BSD-3-Clause
 
 import re
-from typing import List
 
 
 def _reversedict(dict_to_reverse: dict) -> dict:
@@ -70,21 +69,21 @@ _CSS2_NAMES_TO_HEX = _HTML4_NAMES_TO_HEX
 # CSS2.1 added orange.
 _CSS21_NAMES_TO_HEX = {"orange": "#ffa500", **_HTML4_NAMES_TO_HEX}
 
-# The CSS3/SVG named colors.
+# The CSS 3/SVG named colors.
 #
 # The canonical source for these color definitions is the SVG specification's color list
 # (which was adopted as CSS 3's color definition):
 #
 # http://www.w3.org/TR/SVG11/types.html#ColorKeywords
 #
-# CSS3 also provides definitions of these colors:
+# CSS 3 also provides definitions of these colors:
 #
 # http://www.w3.org/TR/css3-color/#svg-color
 #
-# SVG provides the definitions as RGB triplets. CSS3 provides them both as RGB triplets
+# SVG provides the definitions as RGB triplets. CSS 3 provides them both as RGB triplets
 # and as hexadecimal. Since hex values are more common in real-world HTML and CSS, the
 # mapping below is to hex values instead. The file tests/definitions.py in the source
-# distribution of this module downloads a copy of the CSS3 color module and parses out
+# distribution of this module downloads a copy of the CSS 3 color module and parses out
 # the color names to ensure the values below are correct.
 _CSS3_NAMES_TO_HEX = {
     "aliceblue": "#f0f8ff",
@@ -251,13 +250,13 @@ _CSS21_HEX_TO_NAMES = _reversedict(_CSS21_NAMES_TO_HEX)
 
 _CSS3_HEX_TO_NAMES = _reversedict(_CSS3_NAMES_TO_HEX)
 
-# CSS3 defined both "gray" and "grey", as well as defining either spelling variant for
-# other related colors like "darkgray"/"darkgrey", etc. For a "forward" lookup from
-# name to hex, this is straightforward, but a "reverse" lookup from hex to name requires
+# CSS 3 defined both "gray" and "grey", as well as defining either spelling variant for
+# other related colors like "darkgray"/"darkgrey", etc. For a "forward" lookup from name
+# to hex, this is straightforward, but a "reverse" lookup from hex to name requires
 # picking one spelling and being consistent about it.
 #
-# Since "gray" was the only spelling supported in HTML 4, CSS1, and CSS2, "gray" and its
-# variants are chosen here.
+# Since "gray" was the only spelling supported in HTML 4, CSS 1, and CSS 2, "gray" and
+# its variants are chosen here.
 _CSS3_HEX_TO_NAMES["#a9a9a9"] = "darkgray"
 _CSS3_HEX_TO_NAMES["#2f4f4f"] = "darkslategray"
 _CSS3_HEX_TO_NAMES["#696969"] = "dimgray"
@@ -310,7 +309,7 @@ def _get_hex_to_name_map(spec: str) -> dict[str, str]:
     return _hex_to_names[spec]
 
 
-def names(spec: str = CSS3) -> List[str]:
+def names(spec: str = CSS4) -> list[str]:
     """
     Return the list of valid color names for the given specification.
 
@@ -319,13 +318,13 @@ def names(spec: str = CSS3) -> List[str]:
 
     .. note:: **Spelling variants**
 
-       Some values representing named gray colors can map to either of two names in
-       CSS3, because it supports both ``"gray"`` and ``"grey"`` spelling variants for
-       those colors. Functions which produce a name from a color value in other formats
-       all normalize to the ``"gray"`` spelling for consistency with earlier CSS and
-       HTML specifications which only supported ``"gray"``. Here, however, *all* valid
-       names are returned, including -- for CSS3 -- both variant spellings for each of
-       the affected ``"gray"``/``"grey"`` colors.
+       Some values representing named gray colors can map to either of two names in CSS
+       3, because it supports both ``"gray"`` and ``"grey"`` spelling variants for those
+       colors. Functions which produce a name from a color value in other formats all
+       normalize to the ``"gray"`` spelling for consistency with earlier CSS and HTML
+       specifications which only supported ``"gray"``. Here, however, *all* valid names
+       are returned, including -- for CSS 3 -- both variant spellings for each of the
+       affected ``"gray"``/``"grey"`` colors.
 
     Examples:
 
@@ -341,6 +340,8 @@ def names(spec: str = CSS3) -> List[str]:
         ValueError: "CSS1" is not a supported specification ...
 
 
+    :param spec: The specification from which to draw the list of color names. Default
+        is :data:`CSS4`.
     :raises ValueError: when the given spec is not supported.
 
     """

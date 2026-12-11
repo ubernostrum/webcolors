@@ -56,6 +56,66 @@ The API stability/deprecation policy for this library is as follows:
 Releases under CalVer
 ---------------------
 
+Version 26.12.0
+~~~~~~~~~~~~~~~
+
+*Under development*
+
+* Supported Python versions are now 3.11, 3.12, 3.13, 3.14, and 3.15.
+
+* New feature: the set of color names with fixed values in CSS Colors
+  Level 4 are now supported, and :data:`webcolors.CSS4` is now the
+  default ``spec`` argument for :func:`~webcolors.name_to_hex`,
+  :func:`~webcolors.name_to_rgb`, and
+  :func:`~webcolors.name_to_rgb_percent`.
+
+* Bug fix: Previously, :func:`~webcolors.normalize_hex` would accept
+  input values which consisted of an otherwise-valid hex value
+  followed by a single newline character (such as ``"#000000\n``"),
+  though it would remove the newline as part of normalization. Since
+  this was not the intended behavior, it has been fixed, and
+  :func:`~webcolors.normalize_hex` will now raise :exc:`ValueError`
+  on such inputs.
+
+* Bug fix: Previously, :func:`~webcolors.normalize_percent_triplet`
+  would accept input values containing additional content after the
+  ``%`` (such as ``"50%abc"``), or additional ``%`` characters after a
+  valid percentage value (such as ``"50%%"`` or ``"50%25%"``), though
+  it would normalize away such content. Since this was not the
+  intended behavior, it has been fixed, and
+  :func:`~webcolors.normalize_percent_triplet` will now raise
+  :exc:`ValueError` on such inputs. For consistency, the same error
+  message used for this case is now also used for the case where the
+  value preceding the single and final ``%`` cannot be parsed as
+  numeric (previously, such inputs raised a generic :exc:`ValueError`
+  from Python's own numeric parsing).
+
+* Bug fix: Previously, :func:`~webcolors.html5_parse_legacy_color`
+  would incorrectly handle inputs containing non-ASCII characters if
+  those characters mapped to ASCII characters when lowercasing, and if
+  the resulting lowercase value matched a color name. For example,
+  ``U+212A KELVIN SIGN`` lowercases to ``U+006B LATIN SMALL LETTER
+  K``, so the input ``"\u212ahaki"`` would lowercase to ``"khaki"``
+  and match the color of that name. HTML5 requires an ASCII
+  case-insensitive match for this operation, so that behavior was
+  non-compliant. :func:`~webcolors.html5_parse_legacy_color` now
+  correctly fails the name match for such cases, and falls through to
+  other parts of the legacy color parse algorithm. The same fix is
+  also applied to the check for whether the input is a match for the
+  string ``"transparent"``, though I am unaware at this time of any
+  non-ASCII inputs which could have triggered incorrect behavior for
+  that case.
+
+* Bug fix: Previously, :func:`~webcolors.html5_parse_legacy_color`
+  would trim any leading or trailing characters that Python considers
+  to be whitespace. HTML5 requires that only five specific ASCII
+  whitespace characters be trimmed, so that behavior was
+  non-compliant. :func:`~webcolors.html5_parse_legacy_color` now
+  correctly trims only the five ASCII whitespace characters mentioned
+  by HTML5.
+
+
+
 Version 25.10.0
 ~~~~~~~~~~~~~~~
 
@@ -171,7 +231,7 @@ Released September 2019
 
 * Similar to the change in version 1.9 which normalized conversions to named
   colors for ``gray``/``grey`` to always use the ``gray`` variant, the other
-  named grays of CSS3 now normalize to the ``gray`` spelling. This affects the
+  named grays of CSS 3 now normalize to the ``gray`` spelling. This affects the
   following colors: ``darkgray``/``darkgrey``,
   ``darkslategray``/``darkslategrey``, ``dimgray``/``dimgrey``,
   ``lightgray``/``lightgrey``, ``lightslategray``/``lightslategrey``,
@@ -196,12 +256,12 @@ Released June 2019
 * Added :ref:`a set of constants to use when referring to specifications that
   define color names <spec-constants>`.
 
-* When asked to provide a color name, using the CSS3/SVG set of names, for the
+* When asked to provide a color name, using the CSS 3/SVG set of names, for the
   hexadecimal value ``#808080``, the integer triplet ``rgb(128, 128, 128)``, or
   the percentage triplet ``rgb(50%, 50%, 50%)``, ``webcolors`` now always returns
   ``u'gray'``, never ``u'grey'``. Previously, the behavior could be
   inconsistent as it depended on the Python version in use; ``u'gray'`` was
-  picked because it was the spelling variant used in HTML 4, CSS1, and CSS2.
+  picked because it was the spelling variant used in HTML 4, CSS 1, and CSS 2.
 
 
 Version 1.8.1

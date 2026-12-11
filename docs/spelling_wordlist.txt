@@ -1,7 +1,7 @@
-Changelog
 amongst
 bugfixes
 bytestrings
+Changelog
 changelog
 chucknorris
 codebase
@@ -10,11 +10,16 @@ deprecations
 declaratively
 gz
 HSL
+HWB
+html
 identifiably
 incrementing
 internet
 losslessly
+lowercases
+lowercasing
 nox
+Oklab
 online
 sRGB
 rgb
@@ -27,4 +32,5 @@ tuples
 uncountably
 unprefixed
 versa
+whitespace
 whl

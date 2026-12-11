@@ -42,8 +42,8 @@ applicable, at least one of each of the following types of values:
 * An arbitrary value not from an endpoint of the acceptable range (usually
   ``#000080``, chosen because the author likes navy blue).
 
-* A value which corresponds to a named color in CSS3/SVG but not in earlier
-  standards (usually ``#daa520``, which is ``goldenrod`` in CSS3/SVG).
+* A value which corresponds to a named color in CSS 3/SVG but not in earlier
+  standards (usually ``#daa520``, which is ``goldenrod`` in CSS 3/SVG).
 
 Since this covers the cases most likely to produce problems, this test suite
 provides good basic confidence in the correctness of the tested functions. It
@@ -81,12 +81,12 @@ them to the definitions in ``webcolors``. That consists of:
   :data:`~webcolors.HTML4_NAMES_TO_HEX` match.
 
 * Parsing out the names and hexadecimal values of the 17 named colors in the
-  CSS2.1 standard, and checking that the names and values in
+  CSS 2.1 standard, and checking that the names and values in
   :data:`~webcolors.CSS21_NAMES_TO_HEX` match.
 
 * Parsing out the names and hexadecimal and integer values of the 147 named
-  colors in the CSS3 color module (although the color set is taken from SVG,
-  CSS3 provides both hexadecimal and integer values for them, while the SVG
+  colors in the CSS 3 color module (although the color set is taken from SVG,
+  CSS 3 provides both hexadecimal and integer values for them, while the SVG
   standard provides only integer values), and checking that the names and
   values in :data:`~webcolors.CSS3_NAMES_TO_HEX` match, and that
   :func:`~webcolors.name_to_rgb` returns the correct integer values.
@@ -114,10 +114,10 @@ however, is more difficult, and a full test is not provided, for two reasons:
    languages (Python included) are inherently imprecise, exact verification is
    not possible.
 
-2. The only rigorous definition of the format of a percentage value is in CSS2,
+2. The only rigorous definition of the format of a percentage value is in CSS 2,
    `which declares a percentage to be
    <http://www.w3.org/TR/CSS2/syndata.html#percentage-units>`_ "a ``<number>``
-   immediately followed by '%'". `The CSS2 definition of a number
+   immediately followed by '%'". `The CSS 2 definition of a number
    <http://www.w3.org/TR/CSS2/syndata.html#value-def-number>`_ places no limit
    on the length past the decimal point, and appears to be declaring any real
    number as a valid value, though percentage triplets clip their inputs to the

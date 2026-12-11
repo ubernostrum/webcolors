@@ -73,7 +73,7 @@ representation and manipulation options than ``webcolors``).
 Why does ``webcolors`` prefer American spellings?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Beginning in CSS3, several color names were defined multiple times with
+Beginning in CSS 3, several color names were defined multiple times with
 identical values, to support both American and British spelling variants for
 ``"gray"``/``"grey"``. These colors are: ``"darkgray"``/``"darkgrey"``,
 ``"darkslategray"``/``"darkslategrey"``, ``"dimgray"``/``"dimgrey"``,
@@ -87,8 +87,8 @@ the ``spec`` argument is :data:`~webcolors.CSS3` or :data:`~webcolors.CSS4`.
 
 However, converting from other formats to a name requires choosing which
 spelling to return, and should return the same choice each time. So
-``webcolors`` chooses the ``gray`` variants, for consistency with HTML 4, CSS1,
-and CSS2, each of which only allowed ``gray``.
+``webcolors`` chooses the ``gray`` variants, for consistency with HTML 4, CSS 1,
+and CSS 2, each of which only allowed ``gray``.
 
 
 Why aren't HSL values supported?
@@ -126,7 +126,7 @@ Are alpha-channel constructs like ``rgba()`` supported?
 
 While this decision may be re-evaluated in the future, ``webcolors`` currently
 does *not* support constructs which carry alpha-channel information (the
-``rgba()`` and ``hsla()`` constructs of CSS3, or the ``#rrggbbaa`` construct of
+``rgba()`` and ``hsla()`` constructs of CSS 3, or the ``#rrggbbaa`` construct of
 the CSS Colors Level 4 module).
 
 There are two main reasons for this:

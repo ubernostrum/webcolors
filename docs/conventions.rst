@@ -30,18 +30,19 @@ in the following formats:
 * The character ``#`` followed by three hexadecimal digits, where digits A-F
   may be upper- or lowercase.
 
-* The character ``#`` followed by six hexadecimal digits, where digits A-F may
-  be upper- or lowercase (i.e., what HTML5 designates a "valid simple color"
-  when all digits are uppercase, and a "valid lowercase simple color" when all
-  digits are lowercase).
+* The character ``#`` followed by six hexadecimal digits, where digits
+  A-F may be upper- or lowercase (i.e., what HTML5 used to designate a
+  "valid simple color" when all digits are uppercase, and a "valid
+  lowercase simple color" when all digits are lowercase).
 
 For output which consists of a color specified via hexadecimal values, and for
 functions which perform intermediate conversion to hexadecimal before returning
 a result in another format, ``webcolors`` always normalizes such values to a
 string in the following format:
 
-* The character ``#`` followed by six hexadecimal digits, with digits A-F
-  forced to lowercase (what HTML5 designates a "valid lowercase simple color").
+* The character ``#`` followed by six hexadecimal digits, with digits
+  A-F forced to lowercase (what HTML5 used to designate a "valid
+  lowercase simple color").
 
 The function :func:`~webcolors.normalize_hex` can be used to perform this
 normalization manually if desired.
@@ -103,18 +104,17 @@ lowercase.
 
 .. note:: **Spelling variants**
 
-   HTML 4, CSS1, and CSS2 each defined a color named ``"gray"``. In CSS3, this
+   HTML 4, CSS 1, and CSS 2 each defined a color named ``"gray"``. In CSS 3, this
    color can be named either ``"gray"`` or ``"grey"``, and several other
-   related color values each have two names in CSS3:
+   related color values each have two names in CSS 3:
    ``"darkgray"``/``"darkgrey"``, ``"darkslategray"``/``"darkslategrey"``,
    ``"dimgray"``/``"dimgrey"``, ``"lightgray"``/``"lightgrey"``,
    ``"lightslategray"``/``"lightslategrey"``, ``"slategray"``/``"slategrey"``.
 
    Reversing from the hexadecimal value, integer tuple, or percent tuple to a
    name, for these colors, requires picking one spelling, and ``webcolors``
-   chooses the ``"gray"`` spellings for consistency with HTML 4, CSS1, and
-   CSS2.
-
+   chooses the ``"gray"`` spellings for consistency with HTML 4, CSS 1, and
+   CSS 2.
 
 
 Identifying sets of named colors
@@ -125,7 +125,8 @@ of defined color names, ``webcolors`` uses strings naming the specifications,
 and provides :ref:`a set of constants containing the correct values
 <spec-constants>`.
 
-Note that the CSS1 named colors are not supported here, as CSS1 merely
-"suggested" a set of color names, and declined to provide values for them. The
-CSS2 "system colors" are also not represented here, as they had no fixed
-defined values and are now deprecated.
+Note that the CSS 1 named colors are not supported here, as CSS 1 merely
+"suggested" a set of color names, and declined to provide values for
+them. The CSS 2 and Level 4 "system colors" and the Level 4
+``currentcolor`` keyword are also not represented here, as they have
+no fixed defined values.

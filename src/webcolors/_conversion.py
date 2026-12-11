@@ -41,7 +41,7 @@ def name_to_hex(name: str, spec: str = CSS4) -> str:
 
     :param name: The color name to convert.
     :param spec: The specification from which to draw the list of color names. Default
-       is :data:`CSS3`.
+       is :data:`CSS4`.
     :raises ValueError: when the given name has no definition in the given spec.
 
     """
@@ -71,7 +71,7 @@ def name_to_rgb(name: str, spec: str = CSS4) -> IntegerRGB:
 
     :param name: The color name to convert.
     :param spec: The specification from which to draw the list of color names. Default
-       is :data:`CSS3.`
+       is :data:`CSS4`.
     :raises ValueError: when the given name has no definition in the given spec.
 
     """
@@ -98,7 +98,7 @@ def name_to_rgb_percent(name: str, spec: str = CSS4) -> PercentRGB:
 
     :param name: The color name to convert.
     :param spec: The specification from which to draw the list of color names. Default
-       is :data:`CSS3`.
+       is :data:`CSS4`.
     :raises ValueError: when the given name has no definition in the given spec.
 
     """
@@ -119,7 +119,7 @@ def hex_to_name(hex_value: str, spec: str = CSS4) -> str:
     .. note:: **Spelling variants**
 
        Some values representing named gray colors can map to either of two names in
-       CSS3, because it supports both ``"gray"`` and ``"grey"`` spelling variants for
+       CSS 3, because it supports both ``"gray"`` and ``"grey"`` spelling variants for
        those colors. This function will always return the variant spelled ``"gray"``
        (such as ``"lightgray"`` instead of ``"lightgrey"``). See :ref:`the documentation
        on name conventions <color-name-conventions>` for details.
@@ -143,7 +143,7 @@ def hex_to_name(hex_value: str, spec: str = CSS4) -> str:
 
     :param hex_value: The hexadecimal color value to convert.
     :param spec: The specification from which to draw the list of color names. Default
-       is :data:`CSS3`.
+       is :data:`CSS4`.
     :raises ValueError: when the given color has no name in the given spec, or when the
        supplied hex value is invalid.
 
@@ -216,7 +216,7 @@ def rgb_to_name(rgb_triplet: IntTuple, spec: str = CSS4) -> str:
     .. note:: **Spelling variants**
 
        Some values representing named gray colors can map to either of two names in
-       CSS3, because it supports both ``"gray"`` and ``"grey"`` spelling variants for
+       CSS 3, because it supports both ``"gray"`` and ``"grey"`` spelling variants for
        those colors. This function will always return the variant spelled ``"gray"``
        (such as ``"lightgray"`` instead of ``"lightgrey"``). See :ref:`the documentation
        on name conventions <color-name-conventions>` for details.
@@ -232,7 +232,7 @@ def rgb_to_name(rgb_triplet: IntTuple, spec: str = CSS4) -> str:
 
     :param rgb_triplet: The ``rgb()`` triplet.
     :param spec: The specification from which to draw the list of color names. Default
-       is :data:`CSS3`.
+       is :data:`CSS4`.
     :raises ValueError: when the given color has no name in the given spec.
 
     """
@@ -321,7 +321,7 @@ def rgb_percent_to_name(rgb_percent_triplet: PercentTuple, spec: str = CSS4) -> 
     .. note:: **Spelling variants**
 
        Some values representing named gray colors can map to either of two names in
-       CSS3, because it supports both ``"gray"`` and ``"grey"`` spelling variants for
+       CSS 3, because it supports both ``"gray"`` and ``"grey"`` spelling variants for
        those colors. This function will always return the variant spelled ``"gray"``
        (such as ``"lightgray"`` instead of ``"lightgrey"``). See :ref:`the documentation
        on name conventions <color-name-conventions>` for details.
@@ -339,7 +339,7 @@ def rgb_percent_to_name(rgb_percent_triplet: PercentTuple, spec: str = CSS4) -> 
 
     :param rgb_percent_triplet: The ``rgb()`` triplet.
     :param spec: The specification from which to draw the list of color names. Default
-        is :data:`CSS3`.
+        is :data:`CSS4`.
     :raises ValueError: when the given color has no name in the given spec.
 
     """

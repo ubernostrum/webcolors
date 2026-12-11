@@ -8,29 +8,31 @@ API reference
 
 The contents of the ``webcolors`` module fall into five categories:
 
-1. A set of (optional) data types for representing color values.
+1. :ref:`A set of (optional) data types <data-types>` for representing color values.
 
-2. Constants for several purposes.
+2. :ref:`Constants for representing web specifications. <spec-constants>`
 
-3. Normalization functions which sanitize input in various formats prior to
-   conversion or output.
+3. :ref:`Normalization functions <normalization-functions>` which sanitize input in
+   various formats prior to conversion or output.
 
-4. Conversion functions between each method of specifying colors.
+4. :ref:`Conversion functions <conversion-functions>` between each method of specifying colors.
 
-5. Implementations of the color parsing and serialization algorithms in HTML5.
+5. :ref:`Implementations of HTML color algorithms. <html5-algorithms>`
 
 See :ref:`the documentation regarding conventions <conventions>` for
 information regarding the types and representation of various color formats in
 ``webcolors``.
 
-All conversion functions which involve color names take an optional argument to
-determine the specification from which to draw color names. See :ref:`the set
-of specification identifiers <spec-constants>` for valid values.
+All conversion functions which involve color names take an optional
+argument to determine the specification from which to draw color
+names. See :ref:`the set of specification identifiers
+<spec-constants>` for valid values. If you do not supply this
+argument, the default will be :data:`CSS4`.
 
-All conversion functions, when faced with identifiably invalid hexadecimal
-color values, or with a request to name a color which has no name in the
-requested specification, or with an invalid specification identifier, will
-raise :exc:`ValueError`.
+All conversion functions, when faced with identifiably invalid color
+values, or with a request to name a color which has no name in the
+requested specification, or with an invalid specification identifier,
+will raise :exc:`ValueError`.
 
 .. admonition:: **Imports and submodules**
 
@@ -45,6 +47,8 @@ raise :exc:`ValueError`.
    as ``webcolors.normalize_hex``, **never** as
    ``webcolors._normalization.normalize_hex``.
 
+
+.. _data-types:
 
 Data types
 ----------
@@ -78,26 +82,34 @@ specifications.
 
 .. data:: CSS2
 
-   Represents the CSS2 specification. Value is ``"css2"``.
+   Represents the CSS Level 2 specification.
 
 .. data:: CSS21
 
-   Represents the CSS2.1 specification. Value is ``"css21"``.
+   Represents the CSS Level 2 Revision 1 ("CSS 2.1") specification.
 
 .. data:: CSS3
 
-   Represents the CSS3 specification. Value is ``"css3"``.
+   Represents the CSS Color Module Level 3 specification.
+
+.. data:: CSS4
+
+   Represents the CSS Color Module Level 4 specification.
 
 .. data:: HTML4
 
-   Represents the HTML 4 specification. Value is ``"html4"``.
+   Represents the HTML 4 specification.
 
+
+.. _informative-functions:
 
 Informative functions
 ---------------------
 
 .. autofunction:: names
 
+
+.. _normalization-functions:
 
 Normalization functions
 -----------------------
@@ -107,6 +119,9 @@ Normalization functions
 .. autofunction:: normalize_percent_triplet
 
 
+.. _conversion-functions:
+.. _convert-from-name:
+
 Conversions from color names to other formats
 ---------------------------------------------
 
@@ -114,6 +129,8 @@ Conversions from color names to other formats
 .. autofunction:: name_to_rgb
 .. autofunction:: name_to_rgb_percent
 
+
+.. _convert-from-hex:
 
 Conversions from hexadecimal color values to other formats
 ----------------------------------------------------------
@@ -123,6 +140,8 @@ Conversions from hexadecimal color values to other formats
 .. autofunction:: hex_to_rgb_percent
 
 
+.. _convert-from-integer:
+
 Conversions from integer ``rgb()`` triplets to other formats
 ------------------------------------------------------------
 
@@ -130,6 +149,8 @@ Conversions from integer ``rgb()`` triplets to other formats
 .. autofunction:: rgb_to_hex
 .. autofunction:: rgb_to_rgb_percent
 
+
+.. _convert-from-percent:
 
 Conversions from percentage ``rgb()`` triplets to other formats
 ---------------------------------------------------------------
@@ -144,11 +165,11 @@ Conversions from percentage ``rgb()`` triplets to other formats
 HTML5 color algorithms
 ----------------------
 
-.. warning:: Previously there were two competing HTML5 standards: one from
-   WHATWG, and one from W3C. The WHATWG version is now the sole official HTML5
-   standard, and so the functions documented below implement the HTML5 color
-   algorithms as given in `section 2.3.6 of the WHATWG HTML5 standard
-   <https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#colours>`_.
+.. warning:: HTML5 is a "living standard", which means it can and sometimes does change
+      significantly over time. Older versions of HTML5 included all three of the
+      algorithms implemented below, but newer versions have retained only the legacy
+      color parsing algorithm and removed the simple color parsing and serialization
+      algorithms.
 
 .. autofunction:: html5_parse_simple_color
 .. autofunction:: html5_serialize_simple_color

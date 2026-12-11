@@ -25,8 +25,7 @@ def html5_parse_simple_color(value: str) -> HTML5SimpleColor:
     """
     Apply the former HTML5 simple color parsing algorithm.
 
-    Note that this algorithm has been removed from more recent drafts of the HTML5
-    specification, and only the legacy color parsing algorithm remains in HTML5. This
+    Note that this algorithm has been removed from more recent versions of HTML5. This
     implementation is kept for compatibility reasons, but may be deprecated and removed
     in a future release.
 
@@ -91,7 +90,7 @@ def html5_serialize_simple_color(simple_color: IntTuple) -> str:
     """
     Apply the former HTML5 simple color serialization algorithm.
 
-    Note that this algorithm has been removed from more recent drafts of HTML5, and
+    Note that this algorithm has been removed from more recent versions of HTML5, and
     color serialization is now delegated to the CSS Color Module. This implementation of
     the former HTML5 algorithm is kept for compatibility reasons, but may be deprecated
     and removed in a future release.
