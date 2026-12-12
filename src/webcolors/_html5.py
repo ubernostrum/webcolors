@@ -158,17 +158,18 @@ def html5_parse_legacy_color(value: str) -> HTML5SimpleColor:
     # 2. Strip leading and trailing ASCII whitespace from input.
     value = value.strip("\t\n\f\r ")
 
-    # 3. If input is an ASCII case-insensitive match for "transparent", then return
-    #    failure.
     if value.isascii():
-        if value.lower() == "transparent":
+        lower_value = value.lower()
+        # 3. If input is an ASCII case-insensitive match for "transparent", then return
+        #    failure.
+        if lower_value == "transparent":
             raise ValueError(
                 'HTML5 legacy color parsing forbids "transparent" as a value.'
             )
 
         # 4. If input is an ASCII case-insensitive match for one of the named colors,
         #    then return the CSS color corresponding to that keyword.
-        if keyword_hex := _CSS3_NAMES_TO_HEX.get(value.lower()):
+        if keyword_hex := _CSS3_NAMES_TO_HEX.get(lower_value):
             return HTML5SimpleColor(
                 int(keyword_hex[1:3], 16),
                 int(keyword_hex[3:5], 16),
