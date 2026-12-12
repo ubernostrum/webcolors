@@ -19,16 +19,8 @@ import webcolors
 # values, the mappings below are the definitions in precisely the form they take in the
 # relevant standards documents (they were produced via automated extraction from the
 # HTML of those documents, to avoid the possibility of human copy/paste error).
-#
-# Sources are:
-#
+
 # HTML 4 colors: http://www.w3.org/TR/html401/types.html#h-6.5
-#
-# SVG colors (which CSS 3 adopted):
-# http://www.w3.org/TR/SVG/types.html#ColorKeywords
-#
-# Conformance of this module with the relevant standards is proven by comparing its
-# output to these mappings.
 HTML4_COLOR_DEFINITIONS = {
     "Black": "#000000",
     "Silver": "#C0C0C0",
@@ -48,6 +40,11 @@ HTML4_COLOR_DEFINITIONS = {
     "Aqua": "#00FFFF",
 }
 
+# CSS 2 is identical to HTML 4; CSS 2.1 is CSS 2 + "orange",
+CSS21_COLOR_DEFINITIONS = {"orange": "#FFA500", **HTML4_COLOR_DEFINITIONS}
+
+# SVG colors (which CSS 3 adopted):
+# http://www.w3.org/TR/SVG/types.html#ColorKeywords
 SVG_COLOR_DEFINITIONS = {
     "aliceblue": (240, 248, 255),
     "antiquewhite": (250, 235, 215),
@@ -198,6 +195,10 @@ SVG_COLOR_DEFINITIONS = {
     "yellowgreen": (154, 205, 50),
 }
 
+# CSS Color Module Level 4 is CSS 3 + "rebeccapurple":
+# https://www.w3.org/TR/css-color-4/#changes-from-3
+CSS4_COLOR_DEFINITIONS = {"rebeccapurple": (102, 51, 153), **SVG_COLOR_DEFINITIONS}
+
 
 @pytest.mark.parametrize(
     ["color", "hex_value"],
@@ -210,8 +211,25 @@ def test_html4_definition_conformance(color: str, hex_value: str):
     provided in the HTML 4 specification.
 
     """
+    assert webcolors.normalize_hex(hex_value) == webcolors.name_to_hex(
+        color, spec=webcolors.HTML4
+    )
 
-    assert webcolors.normalize_hex(hex_value) == webcolors.name_to_hex(color)
+
+@pytest.mark.parametrize(
+    ["color", "hex_value"],
+    CSS21_COLOR_DEFINITIONS.items(),
+    ids=CSS21_COLOR_DEFINITIONS.keys(),
+)
+def test_css21_definition_conformance(color: str, hex_value: str):
+    """
+    Compare the results of name-to-hex conversion to the canonical hex values
+    provided in the CSS 2.1 specification.
+
+    """
+    assert webcolors.normalize_hex(hex_value) == webcolors.name_to_hex(
+        color, spec=webcolors.CSS21
+    )
 
 
 @pytest.mark.parametrize(
@@ -221,8 +239,23 @@ def test_html4_definition_conformance(color: str, hex_value: str):
 )
 def test_svg_definition_conformance(color: str, triplet: webcolors.IntTuple):
     """
-    Compare the results of name-to-rgb-triplet conversion to the canonical
-    triplet values provided in the SVG specification.
+    Compare the results of name-to-rgb-triplet conversion to the
+    canonical triplet values provided in the SVG specification, which
+    is the ultimate source of CSS3's named colors.
 
     """
-    assert triplet == webcolors.name_to_rgb(color)
+    assert triplet == webcolors.name_to_rgb(color, spec=webcolors.CSS3)
+
+
+@pytest.mark.parametrize(
+    ["color", "triplet"],
+    CSS4_COLOR_DEFINITIONS.items(),
+    ids=CSS4_COLOR_DEFINITIONS.keys(),
+)
+def test_css4_definition_conformance(color: str, triplet: webcolors.IntTuple):
+    """
+    Compare the results of name-to-rgb-triplet conversion to the canonical
+    triplet values provided in the CSS Color Module Level 4.
+
+    """
+    assert triplet == webcolors.name_to_rgb(color, spec=webcolors.CSS4)
