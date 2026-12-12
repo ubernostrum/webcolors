@@ -76,20 +76,23 @@ The ``definitions.py`` test file verifies that the color definitions in
 documents as HTML, parsing out the color definitions in them, and comparing
 them to the definitions in ``webcolors``. That consists of:
 
-* Parsing out the names and hexadecimal values of the 16 named colors in the
-  HTML 4 standard, and checking that the names and values in
-  :data:`~webcolors.HTML4_NAMES_TO_HEX` match.
+* Parsing out the names and hexadecimal values of the 16 named colors
+  in the HTML 4 standard, and checking them against the values in
+  ``webcolors``.
 
-* Parsing out the names and hexadecimal values of the 17 named colors in the
-  CSS 2.1 standard, and checking that the names and values in
-  :data:`~webcolors.CSS21_NAMES_TO_HEX` match.
+* Parsing out the names and hexadecimal values of the 17 named colors
+  in the CSS 2.1 standard, and checking them against the values in
+  ``webcolors``.
 
-* Parsing out the names and hexadecimal and integer values of the 147 named
-  colors in the CSS 3 color module (although the color set is taken from SVG,
-  CSS 3 provides both hexadecimal and integer values for them, while the SVG
-  standard provides only integer values), and checking that the names and
-  values in :data:`~webcolors.CSS3_NAMES_TO_HEX` match, and that
-  :func:`~webcolors.name_to_rgb` returns the correct integer values.
+* Parsing out the names and hexadecimal and integer values of the 147
+  named colors in the CSS 3 color module (although the color set is
+  taken from SVG, CSS 3 provides both hexadecimal and integer values
+  for them, while the SVG standard provides only integer values), and
+  checking them against the values in ``webcolors``.
+
+* Parsing out the names and hexadecimal and integer values of the 148
+  named colors in the CSS Color Module Level 4, and checking them
+  against the values in ``webcolors``.
 
 
 Fully verifying correctness of conversions
