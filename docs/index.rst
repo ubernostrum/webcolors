@@ -68,6 +68,6 @@ Documentation contents
   * `HTML 4: Colors <http://www.w3.org/TR/html401/types.html#h-6.5>`_
   * `CSS 1: Color units <http://www.w3.org/TR/CSS1/#color-units>`_
   * `CSS 2: Colors <http://www.w3.org/TR/CSS2/syndata.html#color-units>`_
-  * `CSS Color Module Level 3: <http://www.w3.org/TR/css3-color/>`_
-  * `CSS Color Module Level 4: <https://www.w3.org/TR/css-color-4/>`_
+  * `CSS Color Module Level 3 <http://www.w3.org/TR/css3-color/>`_
+  * `CSS Color Module Level 4 <https://www.w3.org/TR/css-color-4/>`_
   * `HTML5: Legacy colors <https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#colours>`_

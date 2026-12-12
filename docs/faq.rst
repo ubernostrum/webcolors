@@ -124,24 +124,23 @@ affects testing.
 Are alpha-channel constructs like ``rgba()`` supported?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-While this decision may be re-evaluated in the future, ``webcolors`` currently
-does *not* support constructs which carry alpha-channel information (the
-``rgba()`` and ``hsla()`` constructs of CSS 3, or the ``#rrggbbaa`` construct of
-the CSS Colors Level 4 module).
+While this decision may be re-evaluated in the future, ``webcolors``
+currently does *not* support constructs which carry alpha-channel
+information (such as the ``rgba()`` function introduced in CSS 3, or
+the ``#RRGGBBAA`` and ``#RGBA`` constructs of the CSS Color Level 4
+module).
 
-There are two main reasons for this:
 
-1. ``webcolors`` does not yet support the CSS Color Module Level 4 in any way,
-   which means the only supported construct would be ``rgba()`` (since
-   ``webcolors`` only handles RGB color constructs, not HSL), and there would
-   be no other alpha-channel construct to convert to or from.
+What's the status of CSS Color Module Level 4 ("CSS 4") support?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-2. Once support for the CSS Color Module Level 4 is finalized, it's still not
-   clear that converting between ``rgba()`` and ``#rrggbbaa`` constructs would
-   be useful enough on its own to justify the support. Converting to
-   non-alpha-channel constructs would not require specialized functions since
-   the alpha-channel component could simply be sliced off, and converting
-   _from_ non-alpha-channel constructs to alpha-channel constructs similarly
-   does not seem to require additional functions -- the desired alpha-channel
-   information could be appended onto a non-alpha-channel construct easily
-   enough.
+As of ``webcolors`` |release|, there is support for the 148 named
+colors of the Level 4 color module, and :data:`~webcolors.CSS4` is now
+the default ``spec`` argument for color name lookups. There is *not*
+support for the "system color" names or the ``currentcolor`` keyword,
+since they do not have fixed values.
+
+Support for other parts of the Level 4 color module is still in a
+planning state; see `issue #18 in the GitHub repository
+<https://github.com/ubernostrum/webcolors/issues/18>`_ for details and
+updates.
