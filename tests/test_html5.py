@@ -85,8 +85,16 @@ def test_parse_simple_color_error(value: str, match: str):
         ((218, 165, 32), "#daa520"),
         (webcolors.IntegerRGB(218, 165, 32), "#daa520"),
         (webcolors.HTML5SimpleColor(218, 165, 32), "#daa520"),
+        ((270, -20, -0), "#ff0000"),
     ],
-    ids=["black", "navy", "goldenrod", "goldenrod-integerrgb", "goldenrod-html5tuple"],
+    ids=[
+        "black",
+        "navy",
+        "goldenrod",
+        "goldenrod-integerrgb",
+        "goldenrod-html5tuple",
+        "clips-to-red",
+    ],
 )
 def test_serialize_simple_color(raw: webcolors.IntTuple, serialized: str):
     """

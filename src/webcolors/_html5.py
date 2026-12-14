@@ -18,6 +18,7 @@ included as comments interspersed in the implementation.
 import string
 
 from ._definitions import _CSS3_NAMES_TO_HEX
+from ._normalization import normalize_integer_triplet
 from ._types import HTML5SimpleColor, IntTuple
 
 
@@ -107,7 +108,7 @@ def html5_serialize_simple_color(simple_color: IntTuple) -> str:
     :param simple_color: The color to serialize.
 
     """
-    red, green, blue = simple_color
+    red, green, blue = normalize_integer_triplet(simple_color)
 
     # 1. Let result be a string consisting of a single "#" (U+0023) character.
     #
