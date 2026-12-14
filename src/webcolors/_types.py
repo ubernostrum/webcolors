@@ -85,7 +85,7 @@ class HTML5SimpleColor(typing.NamedTuple):
 
 
 # Union type representing the possible types of an integer RGB tuple.
-IntTuple = typing.Union[IntegerRGB, HTML5SimpleColor, typing.Tuple[int, int, int]]
+IntTuple = IntegerRGB | HTML5SimpleColor | tuple[int, int, int]
 
 # Union type representing the possible types of a percentage RGB tuple.
-PercentTuple = typing.Union[PercentRGB, typing.Tuple[str, str, str]]
+PercentTuple = PercentRGB | tuple[str, str, str]
