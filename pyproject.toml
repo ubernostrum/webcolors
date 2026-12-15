@@ -77,13 +77,10 @@ source-includes = [
     ".flake8",
     ".pre-commit-config.yaml",
     ".readthedocs.yaml",
-    "AUTHORS",
     "CONTRIBUTING.rst",
     "docs/",
     "Makefile",
     "noxfile.py",
-    "pdm.lock",
-    "runtests.py",
     "tests/",
 ]
 
