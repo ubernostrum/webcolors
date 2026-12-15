@@ -3,7 +3,7 @@ Tests for the HTML5 color algorithms.
 
 """
 
-# SPDX-License-Identifier: BSD-3-Claus
+# SPDX-License-Identifier: BSD-3-Clause
 # pylint: disable=protected-access
 
 import re
