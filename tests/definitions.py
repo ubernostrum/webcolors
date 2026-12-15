@@ -81,7 +81,7 @@ class CSS21DefinitionTests(unittest.TestCase):
 
     def test_color_definitions(self):
         """
-        Ensure thie values in this module match those in the CSS2.1 specification.
+        Ensure the values in this module match those in the CSS2.1 specification.
 
         """
         for color_name, color_value in self.css21_colors.items():
@@ -170,7 +170,8 @@ class CSS4DefinitionTests(unittest.TestCase):
 
     def test_color_definitions(self):
         """
-        Ensure the values in this module match those in the CSS3 specification.
+        Ensure the values in this module match those in the CSS
+        Color Module Level 4.
 
         """
         for color_name, color_values in self.css4_colors.items():

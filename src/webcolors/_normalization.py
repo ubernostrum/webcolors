@@ -79,7 +79,7 @@ def normalize_integer_triplet(rgb_triplet: IntTuple) -> IntegerRGB:
         >>> normalize_integer_triplet((270, -20, -0))
         IntegerRGB(red=255, green=0, blue=0)
 
-    :param rgb_triplet: The percentage `rgb()` triplet to normalize.
+    :param rgb_triplet: The integer `rgb()` triplet to normalize.
 
     """
     return IntegerRGB._make(_normalize_integer_rgb(value) for value in rgb_triplet)
