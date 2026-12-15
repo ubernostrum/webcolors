@@ -17,7 +17,7 @@ included as comments interspersed in the implementation.
 
 import string
 
-from ._definitions import _CSS3_NAMES_TO_HEX
+from ._definitions import _CSS4_NAMES_TO_HEX
 from ._normalization import normalize_integer_triplet
 from ._types import HTML5SimpleColor, IntTuple
 
@@ -170,7 +170,7 @@ def html5_parse_legacy_color(value: str) -> HTML5SimpleColor:
 
         # 4. If input is an ASCII case-insensitive match for one of the named colors,
         #    then return the CSS color corresponding to that keyword.
-        if keyword_hex := _CSS3_NAMES_TO_HEX.get(lower_value):
+        if keyword_hex := _CSS4_NAMES_TO_HEX.get(lower_value):
             return HTML5SimpleColor(
                 int(keyword_hex[1:3], 16),
                 int(keyword_hex[3:5], 16),

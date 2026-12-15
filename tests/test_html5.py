@@ -146,10 +146,10 @@ def test_parse_legacy_color_whitespace(raw: str, parsed: webcolors.IntTuple):
     assert webcolors.html5_parse_legacy_color(raw) == parsed
 
 
-@pytest.mark.parametrize("name", webcolors._definitions._CSS3_NAMES_TO_HEX)
+@pytest.mark.parametrize("name", webcolors._definitions._CSS4_NAMES_TO_HEX)
 def test_parse_legacy_color_names(name: str):
     """
-    Test the HTML5 legacy color parsing of SVG/CSS3 color names.
+    Test the HTML5 legacy color parsing of color names.
 
     """
     assert webcolors.html5_parse_legacy_color(name) == webcolors.name_to_rgb(name)
