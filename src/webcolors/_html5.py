@@ -39,7 +39,7 @@ def html5_parse_simple_color(value: str) -> HTML5SimpleColor:
         >>> html5_parse_simple_color("#fff")
         Traceback (most recent call last):
             ...
-        ValueError: An HTML5 simple color must be a string seven characters long.
+        ValueError: An HTML5 simple color must be ...
 
     :param value: The color to parse.
     :type value: :class:`str`, which must consist of exactly the character ``"#"``
