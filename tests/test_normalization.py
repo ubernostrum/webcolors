@@ -82,14 +82,31 @@ def test_normalize_integer_triplet(
 
 @pytest.mark.parametrize(
     "value",
-    ["50", "%50", "50%50%", "50%%", "50a%", "50.a%"],
+    [
+        "50",
+        "%50",
+        "50%50%",
+        "50%%",
+        "50a%",
+        "50.a%",
+        "aaaa%",
+        "aa.bb%",
+        "5.%",
+        "1.0e%",
+        "1_00%",
+    ],
     ids=[
         "no-percent",
         "no-ending-percent",
         "multiple-percent",
         "multiple-at-end",
         "non-numeric",
-        "non-float",
+        "non-numeric-float",
+        "all-non-numeric",
+        "all-non-numeric-float",
+        "no-digits-after-dot",
+        "malformed-exponent",
+        "group-separator",
     ],
 )
 def test_normalize_percent_rgb_invalid(value: str):
@@ -111,6 +128,11 @@ def test_normalize_percent_rgb_invalid(value: str):
         ("250%", "100%"),
         ("85.49%", "85.49%"),
         ("-0%", "0%"),
+        ("+25%", "25%"),
+        ("50.3e5%", "100%"),
+        ("-1.0e3%", "0%"),
+        ("1e1%", "10%"),
+        ("1.0e1%", "10.0%"),
     ],
     ids=[
         "min",
@@ -120,6 +142,11 @@ def test_normalize_percent_rgb_invalid(value: str):
         "clipped-to-max",
         "floating-point",
         "negative-zero",
+        "plus-sign",
+        "exponent-beyond-range",
+        "exponent-below-range",
+        "exponent-in-range-integer",
+        "exponent-in-range-float",
     ],
 )
 def test_normalize_percent_rgb(raw: str, normalized: str):

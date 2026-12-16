@@ -5,7 +5,7 @@ Normalization utilities for color values.
 
 # SPDX-License-Identifier: BSD-3-Clause
 
-from ._definitions import _HEX_COLOR_RE
+from ._definitions import _HEX_COLOR_RE, _PERCENT_COLOR_RE
 from ._types import IntegerRGB, IntTuple, PercentRGB, PercentTuple
 
 
@@ -91,15 +91,12 @@ def _normalize_percent_rgb(value: str) -> str:
     range (0%-100%, inclusive).
 
     """
-    if value.count("%") != 1 or not value.endswith("%"):
+    if (match := _PERCENT_COLOR_RE.fullmatch(value)) is None:
         raise ValueError(f"{value} is not a valid percentage color value.")
-    value = value[:-1]
-
-    try:
-        percent = float(value) if "." in value else int(value)
-    except ValueError as exc:
-        raise ValueError(f"{value} is not a valid percentage color value.") from exc
-
+    number_string = match.group(1)
+    percent = float(number_string)
+    if "." not in number_string:
+        percent = int(percent)
     return "0%" if percent < 0 else "100%" if percent > 100 else f"{percent}%"
 
 

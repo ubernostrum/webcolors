@@ -78,17 +78,19 @@ Version 26.12.0
   on such inputs.
 
 * Bug fix: Previously, :func:`~webcolors.normalize_percent_triplet`
-  would accept input values containing additional content after the
-  ``%`` (such as ``"50%abc"``), or additional ``%`` characters after a
-  valid percentage value (such as ``"50%%"`` or ``"50%25%"``), though
-  it would normalize away such content. Since this was not the
-  intended behavior, it has been fixed, and
-  :func:`~webcolors.normalize_percent_triplet` will now raise
-  :exc:`ValueError` on such inputs. For consistency, the same error
-  message used for this case is now also used for the case where the
-  value preceding the single and final ``%`` cannot be parsed as
-  numeric (previously, such inputs raised a generic :exc:`ValueError`
-  from Python's own numeric parsing).
+  checked each potential percentage value only for the presence of a
+  at least one ``%`` character preceded by content that Python's
+  :class:`float` or :class:`int` could parse. This would accept input
+  values that CSS did not consider to be valid percentages (such as
+  values with underscore grouping separators, or containing multiple
+  ``%`` characters or trailing content after the first ``%``), and
+  also would reject some values that CSS did consider to be valid
+  (such as integer values expressed in scientific notation via an
+  ``e`` or ``E`` exponent). A stricter validation step has been added
+  which conforms as closely as possible to `the definition of
+  percentage values in the CSS Values and Units Module, Level 4
+  <https://www.w3.org/TR/css-values-4/#percentages>`_, and rejects
+  invalid percentage values by raising :exc:`ValueError`.
 
 * Bug fix: Previously, :func:`~webcolors.html5_parse_legacy_color`
   would incorrectly handle inputs containing non-ASCII characters if

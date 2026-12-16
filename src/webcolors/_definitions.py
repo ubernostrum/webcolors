@@ -19,6 +19,29 @@ def _reversedict(dict_to_reverse: dict) -> dict:
 
 _HEX_COLOR_RE = re.compile(r"\A#([a-fA-F0-9]{3}|[a-fA-F0-9]{6})\Z")
 
+# The definition of a percentage value, per CSS Values and Units Module Level 4, section
+# 5.5, is "a number immediately followed by a percent sign '%'". The definition of a
+# "number" is at section 5.3, and is as follows:
+_PERCENT_COLOR_RE = re.compile(
+    r"""\A(
+    [+-]?                # As with integers,the first character of a number may be
+                         # immediately preceded by - or + to indicate the number's sign.
+    (?:                  # When written literally, a number is either
+    [0-9]+               # an integer (per section 5.2, "one or more decimal digits 0
+                         # through 9"),
+    |                    # or
+    [0-9]*\.[0-9]+       # zero or more decimal digits followed by a dot (.) followed by
+                         # one or more decimal digits;
+    )
+    (?:[eE][+-]?[0-9]+)? # optionally, it can be concluded by the letter "e" or "E"
+                         # followed by an integer indicating the base-ten exponent in
+                         # scientific notation.
+    )%\Z
+    """,
+    re.VERBOSE,
+)
+
+
 HTML4 = "html4"
 CSS2 = "css2"
 CSS21 = "css21"
