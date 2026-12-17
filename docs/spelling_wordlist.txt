@@ -6,6 +6,8 @@ changelog
 chucknorris
 codebase
 colorspace
+clear
+conformant
 deprecations
 declaratively
 gz
@@ -35,3 +37,4 @@ unprefixed
 versa
 whitespace
 whl
+zeroes
