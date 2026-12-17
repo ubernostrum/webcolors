@@ -95,9 +95,10 @@ def _normalize_percent_rgb(value: str) -> str:
         raise ValueError(f"{value} is not a valid percentage color value.")
     number_string = match.group(1)
     percent = float(number_string)
-    if "." not in number_string:
+    percent = 0.0 if percent < 0 else 100.0 if percent > 100 else percent
+    if percent.is_integer():
         percent = int(percent)
-    return "0%" if percent < 0 else "100%" if percent > 100 else f"{percent}%"
+    return f"{percent}%"
 
 
 def normalize_percent_triplet(rgb_triplet: PercentTuple) -> PercentRGB:

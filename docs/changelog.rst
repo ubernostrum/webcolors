@@ -69,6 +69,20 @@ Version 26.12.0
   :func:`~webcolors.name_to_rgb`, and
   :func:`~webcolors.name_to_rgb_percent`.
 
+* Behavior change: As part of the work to make
+  :func:`~webcolors.normalize_percent_triplet` fully conformant to the
+  CSS definition of a percentage, the way it formats output has
+  changed slightly. Previously, input values which contained a decimal
+  point but only zeroes following the decimal point would preserve the
+  decimal point and zeroes in output. Now, they will be normalized
+  away. So, for example, an input value of ``"25.00%"`` will now be
+  normalized to ``"25%"``. This also makes percentage normalization
+  more consistent with other float-precision accommodations in
+  ``webcolors``' conversion functions from other formats to
+  percentage, which already made some efforts to return precise
+  integral values (such as integer RGB value ``128`` always converting
+  to ``"50%"`` rather than ``"50.0%"``).
+
 * Bug fix: Previously, :func:`~webcolors.normalize_hex` would accept
   input values which consisted of an otherwise-valid hex value
   followed by a single newline character (such as ``"#000000\n``"),

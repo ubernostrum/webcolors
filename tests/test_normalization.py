@@ -132,7 +132,10 @@ def test_normalize_percent_rgb_invalid(value: str):
         ("50.3e5%", "100%"),
         ("-1.0e3%", "0%"),
         ("1e1%", "10%"),
-        ("1.0e1%", "10.0%"),
+        ("1.0e1%", "10%"),
+        ("5e-1%", "0.5%"),
+        ("1e309%", "100%"),
+        ("10.000%", "10%"),
     ],
     ids=[
         "min",
@@ -147,6 +150,9 @@ def test_normalize_percent_rgb_invalid(value: str):
         "exponent-below-range",
         "exponent-in-range-integer",
         "exponent-in-range-float",
+        "negative-exponent-in-range",
+        "float-inf",
+        "integral-float",
     ],
 )
 def test_normalize_percent_rgb(raw: str, normalized: str):
