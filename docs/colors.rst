@@ -235,7 +235,7 @@ colors, and conversions between them:
 
 * The defined named colors of HTML 4, CSS 2, CSS 2.1, CSS 3, and CSS Color Level 4
 
-Version |release| of `webcolors`` **does not support**:
+Version |release| of ``webcolors`` **does not support**:
 
 * The CSS 1 named colors, which did not have defined values
 
