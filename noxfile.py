@@ -97,7 +97,7 @@ def tests_full_colors(session: nox.Session) -> None:
 # -----------------------------------------------------------------------------------
 
 
-@nox.session(python=["3.15"], tags=["docs"])
+@nox.session(python=["3.14"], tags=["docs"])
 def docs_build(session: nox.Session) -> None:
     """
     Build the package's documentation as HTML.
@@ -121,7 +121,7 @@ def docs_build(session: nox.Session) -> None:
     )
 
 
-@nox.session(python=["3.15"], tags=["docs"])
+@nox.session(python=["3.14"], tags=["docs"])
 def docs_docstrings(session: nox.Session) -> None:
     """
     Enforce the presence of docstrings on all modules, classes, functions, and
@@ -141,7 +141,7 @@ def docs_docstrings(session: nox.Session) -> None:
     )
 
 
-@nox.session(python=["3.15"], tags=["docs"])
+@nox.session(python=["3.14"], tags=["docs"])
 def docs_spellcheck(session: nox.Session) -> None:
     """
     Spell-check the package's documentation.
