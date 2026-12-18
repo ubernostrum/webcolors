@@ -351,7 +351,7 @@ def test_rgb_percent_to_name_unsupported_spec(spec: str):
 @pytest.mark.parametrize(
     ["triplet", "hex_value"],
     [
-        (("100%", "100%", "0%"), "#ffff00"),
+        (("100%", "100%", "100%"), "#ffffff"),
         (("0%", "0%", "50%"), "#000080"),
         (("85.49%", "64.71%", "12.5%"), "#daa520"),
     ],
