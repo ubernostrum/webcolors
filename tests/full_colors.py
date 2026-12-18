@@ -34,7 +34,7 @@ def hex_colors():
     from #000000.
 
     """
-    for i in range(16777217):
+    for i in range(2**24):
         yield f"#{i:06x}"
 
 
