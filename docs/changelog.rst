@@ -69,19 +69,20 @@ Version 26.12.0
   :func:`~webcolors.name_to_rgb`, and
   :func:`~webcolors.name_to_rgb_percent`.
 
-* Behavior change: As part of the work to make
-  :func:`~webcolors.normalize_percent_triplet` fully conformant to the
-  CSS definition of a percentage, the way it formats output has
-  changed slightly. Previously, input values which contained a decimal
-  point but only zeroes following the decimal point would preserve the
-  decimal point and zeroes in output. Now, they will be normalized
-  away. So, for example, an input value of ``"25.00%"`` will now be
-  normalized to ``"25%"``. This also makes percentage normalization
-  more consistent with other float-precision accommodations in
-  ``webcolors``' conversion functions from other formats to
-  percentage, which already made some efforts to return precise
-  integral values (such as integer RGB value ``128`` always converting
-  to ``"50%"`` rather than ``"50.0%"``).
+* Behavior change: converting from percentage to integer RGB values,
+  as in functions like :func:`~webcolors.rgb_percent_to_rgb`, often
+  requires rounding the percentage (which CSS defines as a real number
+  type) to the nearest integer. Historically, CSS did not specify a
+  rounding mode, and so ``webcolors`` used Python's (and IEEE 754's)
+  default mode, which is that ties round to even. However, CSS Values
+  and Units Level 4, section 5.2, now *does* impose a rounding mode
+  for operations which require rounding to the nearest integer: ties
+  round toward positive infinity. This affects the conversion of some
+  values. For example, previously a percentage value of ``"70%"``
+  would convert to integer 178 (rounding toward even), but now
+  converts to integer 179 (rounding toward positive infinity), which
+  matches both the CSS specification and observed behavior in major
+  web browsers.
 
 * Bug fix: Previously, :func:`~webcolors.normalize_hex` would accept
   input values which consisted of an otherwise-valid hex value
@@ -105,6 +106,20 @@ Version 26.12.0
   percentage values in the CSS Values and Units Module, Level 4
   <https://www.w3.org/TR/css-values-4/#percentages>`_, and rejects
   invalid percentage values by raising :exc:`ValueError`.
+
+* Behavior change: As part of the work to make
+  :func:`~webcolors.normalize_percent_triplet` fully conformant to the
+  CSS definition of a percentage, the way it formats output has
+  changed slightly. Previously, input values which contained a decimal
+  point but only zeroes following the decimal point would preserve the
+  decimal point and zeroes in output. Now, they will be normalized
+  away. So, for example, an input value of ``"25.00%"`` will now be
+  normalized to ``"25%"``. This also makes percentage normalization
+  more consistent with other float-precision accommodations in
+  ``webcolors``' conversion functions from other formats to
+  percentage, which already made some efforts to return precise
+  integral values (such as integer RGB value ``128`` always converting
+  to ``"50%"`` rather than ``"50.0%"``).
 
 * Bug fix: Previously, :func:`~webcolors.html5_parse_legacy_color`
   would incorrectly handle inputs containing non-ASCII characters if

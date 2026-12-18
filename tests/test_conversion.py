@@ -371,7 +371,9 @@ def test_rgb_percent_to_hex(triplet: webcolors.PercentTuple, hex_value: str):
         (("100%", "100%", "0%"), (255, 255, 0)),
         (("0%", "0%", "50%"), (0, 0, 128)),
         (("85.49%", "64.71%", "12.5%"), (218, 165, 32)),
+        (("70%", "30%", "0%"), (179, 77, 0)),
     ],
+    ids=["white", "navy", "goldenrod", "css-rounding"],
 )
 def test_rgb_percent_to_rgb(
     triplet: webcolors.PercentTuple, int_triplet: webcolors.IntTuple

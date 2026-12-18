@@ -5,6 +5,8 @@ Normalization utilities for color values.
 
 # SPDX-License-Identifier: BSD-3-Clause
 
+import decimal
+
 from ._definitions import _HEX_COLOR_RE, _PERCENT_COLOR_RE
 from ._types import IntegerRGB, IntTuple, PercentRGB, PercentTuple
 
@@ -129,4 +131,15 @@ def _percent_to_integer(percent: str) -> int:
     255 inclusive.
 
     """
-    return int(round(float(percent.split("%")[0]) / 100 * 255))
+    decimal_value = decimal.Decimal(percent.split("%")[0]) / 100 * 255
+    # CSS Values and Units Level 4, section 5.2, states that when rounding to the
+    # nearest integer, ties round toward positive infinity.
+    return int(
+        decimal_value.to_integral_value(
+            rounding=(
+                decimal.ROUND_HALF_UP
+                if not decimal_value.is_signed()
+                else decimal.ROUND_HALF_DOWN
+            )
+        )
+    )
