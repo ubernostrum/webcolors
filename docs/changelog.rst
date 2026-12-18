@@ -69,6 +69,10 @@ Version 26.12.0
   :func:`~webcolors.name_to_rgb`, and
   :func:`~webcolors.name_to_rgb_percent`.
 
+* The type :data:`~webcolors.NamedColorSet` has been added, to
+  type-annotate arguments which accept a specification identifier in
+  order to select a particular set of named colors.
+
 * Behavior change: As part of the work to make
   :func:`~webcolors.normalize_percent_triplet` fully conformant to the
   CSS definition of a percentage, the way it formats output has

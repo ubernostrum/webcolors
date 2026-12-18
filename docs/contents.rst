@@ -100,6 +100,15 @@ specifications.
 
    Represents the HTML 4 specification.
 
+For type-checking purposes, the following type is also defined:
+
+.. data:: NamedColorSet
+
+   A :data:`typing.Literal` consisting of the above
+   specification-identifying constants. All functions in ``webcolors``
+   which accept an argument that selects a set of color names to use
+   are annotated as accepting this type.
+
 
 .. _informative-functions:
 
