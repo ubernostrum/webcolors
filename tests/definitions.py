@@ -31,7 +31,7 @@ class HTML4DefinitionTests(unittest.TestCase):
         """
         self.html4_colors = {}
         soup = BeautifulSoup(
-            requests.get("http://www.w3.org/TR/html401/types.html", timeout=5).content,
+            requests.get("https://www.w3.org/TR/html401/types.html", timeout=5).content,
             "html.parser",
         )
         color_table = soup.find(
@@ -67,7 +67,7 @@ class CSS21DefinitionTests(unittest.TestCase):
         self.color_matching_re = re.compile(r"^([a-z]+) (#[a-fA-F0-9]{6})$")
         self.css21_colors = {}
         soup = BeautifulSoup(
-            requests.get("http://www.w3.org/TR/CSS2/syndata.html", timeout=5).content,
+            requests.get("https://www.w3.org/TR/CSS2/syndata.html", timeout=5).content,
             "html.parser",
         )
         color_table = soup.find("div", attrs={"id": "TanteksColorDiagram20020613"})
@@ -103,7 +103,7 @@ class CSS3DefinitionTests(unittest.TestCase):
         """
         self.css3_colors = {}
         soup = BeautifulSoup(
-            requests.get("http://www.w3.org/TR/css3-color/", timeout=5).content,
+            requests.get("https://www.w3.org/TR/css3-color/", timeout=5).content,
             "html5lib",
         )
         color_table = soup.find_all("table", attrs={"class": "colortable"})[1]
