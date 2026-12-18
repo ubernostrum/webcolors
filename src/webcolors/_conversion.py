@@ -48,7 +48,7 @@ def name_to_hex(name: str, spec: str = CSS4) -> str:
     color_map = _get_name_to_hex_map(spec)
     if hex_value := color_map.get(name.lower()):
         return hex_value
-    raise ValueError(f'"{name}" is not defined as a named color in {spec}')
+    raise ValueError(f'"{name}" is not defined as a named color in {spec}.')
 
 
 def name_to_rgb(name: str, spec: str = CSS4) -> IntegerRGB:
