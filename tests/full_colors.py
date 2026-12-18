@@ -73,7 +73,7 @@ class FullColorTest(unittest.TestCase):
         """
         Test conversion between integer and percentage rgb() as fully as possible.
 
-        Because exhaustive testing is not possible (the set of valid percentgae rgb()
+        Because exhaustive testing is not possible (the set of valid percentage rgb()
         triplets is uncountably infinite), this test ensures that for each of the 2**24
         possible integer triplets, conversion to percentage and back gives the starting
         value.

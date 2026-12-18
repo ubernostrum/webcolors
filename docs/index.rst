@@ -34,7 +34,7 @@ algorithms. For example, parsing the infamous "chucknorris" string into an
 
     >>> import webcolors
     >>> webcolors.html5_parse_legacy_color("chucknorris")
-    HTML5SimpleColor(red=192, blue=0, green=0)
+    HTML5SimpleColor(red=192, green=0, blue=0)
 
 
 Documentation contents

@@ -24,7 +24,7 @@ _HEX_COLOR_RE = re.compile(r"\A#([a-fA-F0-9]{3}|[a-fA-F0-9]{6})\Z")
 # "number" is at section 5.3, and is as follows:
 _PERCENT_COLOR_RE = re.compile(
     r"""\A(
-    [+-]?                # As with integers,the first character of a number may be
+    [+-]?                # As with integers, the first character of a number may be
                          # immediately preceded by - or + to indicate the number's sign.
     (?:                  # When written literally, a number is either
     [0-9]+               # an integer (per section 5.2, "one or more decimal digits 0
