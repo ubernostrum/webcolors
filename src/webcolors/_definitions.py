@@ -51,7 +51,7 @@ CSS4 = "css4"
 _SUPPORTED_SPECIFICATIONS = (HTML4, CSS2, CSS21, CSS3, CSS4)
 
 _SPECIFICATION_ERROR_TEMPLATE = (
-    f"{{spec}} is not a supported specification for color name lookups; "
+    f'"{{spec}}" is not a supported specification for color name lookups; '
     f"supported specifications are: {_SUPPORTED_SPECIFICATIONS}."
 )
 

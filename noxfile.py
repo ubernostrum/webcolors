@@ -170,6 +170,29 @@ def docs_spellcheck(session: nox.Session) -> None:
     )
 
 
+@nox.session(python=["3.14"], tags=["docs"])
+def docs_doctest(session: nox.Session) -> None:
+    """
+    Run doctests.
+
+    """
+    session.install(".", "-r", "docs/requirements.txt")
+    build_dir = session.create_tmp()
+    session.run(
+        f"{session.bin}/python{session.python}",
+        "-Im",
+        "sphinx",
+        "--builder",
+        "doctest",
+        "-c",
+        "docs/",
+        "--doctree-dir",
+        f"{build_dir}/doctrees",
+        "docs/",
+        f"{build_dir}/html",
+    )
+
+
 # Code formatting checks.
 #
 # These checks do *not* reformat code -- that happens in pre-commit hooks -- but will

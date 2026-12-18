@@ -34,11 +34,11 @@ def normalize_hex(hex_value: str) -> str:
         >>> normalize_hex("#0099gg")
         Traceback (most recent call last):
             ...
-        ValueError: '#0099gg' is not a valid hexadecimal color value.
+        ValueError: "#0099gg" is not a valid hexadecimal color value.
         >>> normalize_hex("0099cc")
         Traceback (most recent call last):
             ...
-        ValueError: '0099cc' is not a valid hexadecimal color value.
+        ValueError: "0099cc" is not a valid hexadecimal color value.
 
     :param hex_value: The hexadecimal color value to normalize.
     :raises ValueError: when the input is not a valid hexadecimal color value.
