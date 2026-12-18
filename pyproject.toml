@@ -68,6 +68,22 @@ ignore-init-module = true
 [tool.isort]
 profile = "black"
 
+[[tool.mypy.overrides]]
+module = ["bs4.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["html5lib.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["pytest.*"]
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["requests.*"]
+ignore_missing_imports = true
+
 [tool.pdm]
 distribution = true
 

@@ -274,6 +274,17 @@ def lint_pylint(session: nox.Session) -> None:
     session.run(f"python{session.python}", "-Im", "pylint", "src/", "tests/")
 
 
+@nox.session(python=["3.15"], tags=["linters"])
+def lint_mypy(session: nox.Session) -> None:
+    """
+    Lint code with mypy.
+
+    """
+    session.install(".", "mypy")
+    session.run(f"python{session.python}", "-Im", "mypy", "--version")
+    session.run(f"python{session.python}", "-Im", "mypy", "src/", "tests/")
+
+
 # Packaging checks.
 # -----------------------------------------------------------------------------------
 
