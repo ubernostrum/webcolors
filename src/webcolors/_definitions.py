@@ -6,7 +6,6 @@ Definitions of valid formats and values for colors.
 # SPDX-License-Identifier: BSD-3-Clause
 
 import re
-import typing
 
 
 def _reversedict(dict_to_reverse: dict) -> dict:
@@ -48,9 +47,6 @@ CSS2 = "css2"
 CSS21 = "css21"
 CSS3 = "css3"
 CSS4 = "css4"
-
-NamedColorSet = typing.Literal[HTML4, CSS2, CSS21, CSS3, CSS4]
-
 
 _SUPPORTED_SPECIFICATIONS = (HTML4, CSS2, CSS21, CSS3, CSS4)
 
@@ -312,7 +308,7 @@ _hex_to_names = {
 }
 
 
-def _get_name_to_hex_map(spec: NamedColorSet) -> dict[str, str]:
+def _get_name_to_hex_map(spec: str) -> dict[str, str]:
     """
     Return the name-to-hex mapping for the given specification.
 
@@ -324,7 +320,7 @@ def _get_name_to_hex_map(spec: NamedColorSet) -> dict[str, str]:
     return _names_to_hex[spec]
 
 
-def _get_hex_to_name_map(spec: NamedColorSet) -> dict[str, str]:
+def _get_hex_to_name_map(spec: str) -> dict[str, str]:
     """
     Return the hex-to-name mapping for the given specification.
 
@@ -336,7 +332,7 @@ def _get_hex_to_name_map(spec: NamedColorSet) -> dict[str, str]:
     return _hex_to_names[spec]
 
 
-def names(spec: NamedColorSet = CSS4) -> list[str]:
+def names(spec: str = CSS4) -> list[str]:
     """
     Return the list of valid color names for the given specification.
 
