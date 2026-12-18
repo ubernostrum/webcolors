@@ -260,6 +260,16 @@ def rgb_to_hex(rgb_triplet: IntTuple) -> str:
     return f"#{red:02x}{green:02x}{blue:02x}"
 
 
+_SPECIAL_PERCENT_VALUES = {
+    255: "100%",
+    128: "50%",
+    64: "25%",
+    32: "12.5%",
+    16: "6.25%",
+    0: "0%",
+}
+
+
 def rgb_to_rgb_percent(rgb_triplet: IntTuple) -> PercentRGB:
     """
     Convert a 3-:class:`tuple` of :class:`int`, suitable for use in an ``rgb()``
@@ -290,18 +300,8 @@ def rgb_to_rgb_percent(rgb_triplet: IntTuple) -> PercentRGB:
     :param rgb_triplet: The ``rgb()`` triplet.
 
     """
-    # In order to maintain precision for common values,
-    # special-case them.
-    specials = {
-        255: "100%",
-        128: "50%",
-        64: "25%",
-        32: "12.5%",
-        16: "6.25%",
-        0: "0%",
-    }
     return PercentRGB._make(
-        specials.get(d, f"{d / 255.0 * 100:.02f}%")
+        _SPECIAL_PERCENT_VALUES.get(d, f"{d / 255.0 * 100:.02f}%")
         for d in normalize_integer_triplet(rgb_triplet)
     )
 
