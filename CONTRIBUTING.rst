@@ -36,7 +36,7 @@ repository:
 * `nox <https://nox.thea.codes/en/stable/>`_
 
 You will also need at least one supported Python version. It is also
-recommended that you test against *all* the supported Python verisions
+recommended that you test against *all* the supported Python versions
 before opening a pull request; you can use `PDM's Python installer
 <https://pdm-project.org/latest/usage/project/#install-python-interpreters-with-pdm>`_
 to install any versions of Python you need.
