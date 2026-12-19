@@ -506,3 +506,29 @@ def test_names_invalid(spec: str):
     """
     with pytest.raises(ValueError, match="not a supported specification"):
         webcolors.names(spec)
+
+
+@pytest.mark.parametrize(
+    ["value", "result"],
+    [
+        ("0%", 0),
+        ("50%", 128),
+        ("100%", 255),
+        ("30%", 77),
+        ("-30%", -76),
+    ],
+    ids=[
+        "min",
+        "half",
+        "max",
+        "round-positive",
+        "round-negative",
+    ],
+)
+def test_percent_to_integer(value: str, result: int):
+    """
+    _percent_to_integer() converts percentage values as expected,
+    including rounding according to CSS' rules.
+
+    """
+    assert webcolors._normalization._percent_to_integer(value) == result
