@@ -8,7 +8,7 @@ Definitions of valid formats and values for colors.
 import re
 
 
-def _reversedict(dict_to_reverse: dict) -> dict:
+def _reversedict(dict_to_reverse: dict[str, str]) -> dict[str, str]:
     """
     Internal helper for generating reverse mappings; given a dictionary, returns a
     new dictionary with keys and values swapped.

@@ -70,6 +70,7 @@ profile = "black"
 
 [tool.mypy]
 disallow_untyped_defs = true
+strict = true
 
 [[tool.mypy.overrides]]
 module = ["bs4.*"]
