@@ -111,10 +111,14 @@ lowercase.
    ``"dimgray"``/``"dimgrey"``, ``"lightgray"``/``"lightgrey"``,
    ``"lightslategray"``/``"lightslategrey"``, ``"slategray"``/``"slategrey"``.
 
-   Reversing from the hexadecimal value, integer tuple, or percent tuple to a
-   name, for these colors, requires picking one spelling, and ``webcolors``
-   chooses the ``"gray"`` spellings for consistency with HTML 4, CSS 1, and
-   CSS 2.
+   Similarly, HTML 4 through CSS 2 defined named colors ``"aqua"`` and
+   ``"fuchsia"``, and then CSS 3 kept those and added ``"cyan"`` as an
+   alias of ``"aqua"`` and ``"magenta"`` as an alias of ``"fuchsia"``.
+
+   Reversing from the hexadecimal value, integer tuple, or percent
+   tuple to a name, for these colors, requires picking one spelling,
+   and ``webcolors`` chooses the ``"gray"`` spellings, ``"aqua"``, and
+   ``"fuchsia"`` for consistency with HTML 4, CSS 1, and CSS 2.
 
 
 Identifying sets of named colors
