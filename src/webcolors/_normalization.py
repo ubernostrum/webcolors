@@ -94,7 +94,7 @@ def _normalize_percent_rgb(value: str) -> str:
 
     """
     if (match := _PERCENT_COLOR_RE.fullmatch(value)) is None:
-        raise ValueError(f"{value} is not a valid percentage color value.")
+        raise ValueError(f'"{value}" is not a valid percentage color value.')
     number_string = match.group(1)
     percent = float(number_string)
     percent = 0.0 if percent < 0 else 100.0 if percent > 100 else percent
