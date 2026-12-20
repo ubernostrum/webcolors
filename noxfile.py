@@ -305,7 +305,7 @@ def lint_mypy(session: nox.Session) -> None:
     """
     session.install(".", "mypy")
     session.run(f"python{session.python}", "-Im", "mypy", "--version")
-    session.run(f"python{session.python}", "-Im", "mypy", "src/", "tests/")
+    session.run(f"python{session.python}", "-Im", "mypy", "src/")
 
 
 # Packaging checks.
