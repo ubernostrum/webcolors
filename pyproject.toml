@@ -68,6 +68,9 @@ ignore-init-module = true
 [tool.isort]
 profile = "black"
 
+[tool.mypy]
+disallow_untyped_defs = true
+
 [[tool.mypy.overrides]]
 module = ["bs4.*"]
 ignore_missing_imports = true
