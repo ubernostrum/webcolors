@@ -487,8 +487,9 @@ def test_spelling_variants_percent(value: webcolors.PercentTuple, name: str):
         (webcolors.CSS2, webcolors._definitions._CSS2_NAMES_TO_HEX),
         (webcolors.CSS21, webcolors._definitions._CSS21_NAMES_TO_HEX),
         (webcolors.CSS3, webcolors._definitions._CSS3_NAMES_TO_HEX),
+        (webcolors.CSS4, webcolors._definitions._CSS4_NAMES_TO_HEX),
     ],
-    ids=["html4", "css2", "css21", "css3"],
+    ids=["html4", "css2", "css21", "css3", "css4"],
 )
 def test_names_valid(spec: str, mapping: dict):
     """
