@@ -288,6 +288,14 @@ _CSS3_HEX_TO_NAMES["#d3d3d3"] = "lightgray"
 _CSS3_HEX_TO_NAMES["#778899"] = "lightslategray"
 _CSS3_HEX_TO_NAMES["#708090"] = "slategray"
 
+# In addition to the "gray"/"grey" collisions, two other pairs of color names each
+# resolve to the same RGB value in CSS 3: aqua/cyan, and fuchsia/magenta. As with
+# "gray/grey", the ambiguity is resolved by preferring whichever name was present in
+# earlier specifications: "aqua" and "fuchsia" go back to HTML 4.
+_CSS3_HEX_TO_NAMES["#00ffff"] = "aqua"
+_CSS3_HEX_TO_NAMES["#ff00ff"] = "fuchsia"
+
+
 _CSS4_HEX_TO_NAMES = {"#663399": "rebeccapurple", **_CSS3_HEX_TO_NAMES}
 
 

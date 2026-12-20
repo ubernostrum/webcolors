@@ -69,6 +69,15 @@ Version 26.12.0
   :func:`~webcolors.name_to_rgb`, and
   :func:`~webcolors.name_to_rgb_percent`.
 
+* Behavior change: similar to the resolution for the "gray" and "grey"
+  spellings, two other ambiguous pairs of color names which resolve to
+  the same RGB value have been resolved: ``#00ffff`` and equivalents
+  will now always resolve to ``"aqua"`` (never to ``"cyan"``), and
+  ``#ff00ff`` and equivalents will always resolve to ``"fuchsia"``
+  (never to ``"magenta"``), as ``"aqua"`` and ``"fuchsia"`` were the
+  names used in HTML 4 and CSS 2, and the ``"cyan"`` and ``"magenta"``
+  aliases did not appear until CSS 3.
+
 * Behavior change: converting from percentage to integer RGB values,
   as in functions like :func:`~webcolors.rgb_percent_to_rgb`, often
   requires rounding the percentage (which CSS defines as a real number

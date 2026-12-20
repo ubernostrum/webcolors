@@ -397,6 +397,8 @@ def test_rgb_percent_to_rgb(
         ("#d3d3d3", "lightgray"),
         ("#778899", "lightslategray"),
         ("#708090", "slategray"),
+        ("#00ffff", "aqua"),
+        ("#ff00ff", "fuchsia"),
     ],
     ids=[
         "darkgray",
@@ -406,6 +408,8 @@ def test_rgb_percent_to_rgb(
         "lightgray",
         "lightslategray",
         "slategray",
+        "aqua-cyan",
+        "fuchsia-magenta",
     ],
 )
 def test_spelling_variants_hex(value: str, name: str):
