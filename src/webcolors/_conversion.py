@@ -5,6 +5,8 @@ Functions which convert between various types of color values.
 
 # SPDX-License-Identifier: BSD-3-Clause
 
+import decimal
+
 from ._definitions import CSS4, _get_hex_to_name_map, _get_name_to_hex_map
 from ._normalization import (
     _percent_to_integer,
@@ -265,13 +267,39 @@ def rgb_to_hex(rgb_triplet: IntTuple) -> str:
 
 
 _SPECIAL_PERCENT_VALUES = {
-    255: "100%",
-    128: "50%",
-    64: "25%",
-    32: "12.5%",
-    16: "6.25%",
-    0: "0%",
+    0xEF: "93.75%",
+    0xDF: "87.5%",
+    0xCF: "81.25%",
+    0xBF: "75%",
+    0xAF: "68.75%",
+    0x9F: "62.5%",
+    0x8F: "56.25%",
+    0x80: "50%",
+    0x70: "43.75%",
+    0x60: "37.5%",
+    0x50: "31.25%",
+    0x40: "25%",
+    0x30: "18.75%",
+    0x20: "12.5%",
+    0x10: "6.25%",
 }
+
+
+def _integer_to_percent(value: int) -> str:
+    """
+    Convert an integer RGB color value to an equivalent percentage.
+
+    """
+    if result := _SPECIAL_PERCENT_VALUES.get(value):
+        return result
+
+    converted = (
+        (decimal.Decimal(value) / 255 * 100)
+        .quantize(decimal.Decimal("0.00"))
+        .normalize()
+    )
+    integral = converted.to_integral_value()
+    return f"{integral:.0f}%" if converted == integral else f"{converted}%"
 
 
 def rgb_to_rgb_percent(rgb_triplet: IntTuple) -> PercentRGB:
@@ -280,15 +308,21 @@ def rgb_to_rgb_percent(rgb_triplet: IntTuple) -> PercentRGB:
     color triplet, to a 3-:class:`tuple` of percentages suitable for use in representing
     that color.
 
-    .. note:: **Floating-point precision**
+    This conversion requires making some choices, because for any given integer RGB
+    value there are many real-numbered percentage values that could map back to it. The
+    choices made here are as follows:
 
-       This function makes some trade-offs in terms of the accuracy of the final
-       representation. For some common integer values, special-case logic is used to
-       ensure a precise result (e.g., integer 128 will always convert to ``"50%"``,
-       integer 32 will always convert to ``"12.5%"``), but for all other values a
-       standard Python :class:`float` is used and rounded to two decimal places, which
-       may result in a loss of precision for some values due to the inherent imprecision
-       of `IEEE floating-point numbers <https://en.wikipedia.org/wiki/IEEE_754>`_.
+    * ``webcolors`` guarantees that the traditional "web-safe" hex values ``0x00``,
+      ``0x33``, ``0x66``, etc. will convert to exactly ``0%``, ``20%``, ``40%``, etc.
+
+    * Some values which behave counterintuitively in browsers are hard-coded. For
+      example, direct arithmetic conversion of integer ``16`` would yield ``6.27%``, but
+      a browser treats ``16`` as the canonical integer normalization of ``6.25%``. The
+      same is true for other multiples of ``6.25%``, and these values are somewhat
+      common in real-world use, so they have hard-coded precise results here.
+
+    * For all other values, a direct arithmetic conversion is performed and rounded to
+      at most two decimal places.
 
     Examples:
 
@@ -298,6 +332,8 @@ def rgb_to_rgb_percent(rgb_triplet: IntTuple) -> PercentRGB:
         PercentRGB(red='100%', green='100%', blue='100%')
         >>> rgb_to_rgb_percent((0, 0, 128))
         PercentRGB(red='0%', green='0%', blue='50%')
+        >>> rgb_to_rgb_percent((16, 64, 191))
+        PercentRGB(red='6.25%', green='25%', blue='75%')
         >>> rgb_to_rgb_percent((218, 165, 32))
         PercentRGB(red='85.49%', green='64.71%', blue='12.5%')
 
@@ -305,8 +341,7 @@ def rgb_to_rgb_percent(rgb_triplet: IntTuple) -> PercentRGB:
 
     """
     return PercentRGB._make(
-        _SPECIAL_PERCENT_VALUES.get(d, f"{d / 255.0 * 100:.02f}%")
-        for d in normalize_integer_triplet(rgb_triplet)
+        map(_integer_to_percent, normalize_integer_triplet(rgb_triplet))
     )
 
 
@@ -384,9 +419,6 @@ def rgb_percent_to_rgb(rgb_percent_triplet: PercentTuple) -> IntegerRGB:
     Convert a 3-:class:`tuple` of percentages, suitable for use in an ``rgb()``
     color triplet, to a 3-:class:`tuple` of :class:`int` suitable for use in
     representing that color.
-
-    Some precision may be lost in this conversion. See the note regarding precision for
-    :func:`~webcolors.rgb_to_rgb_percent` for details.
 
     Examples:
 

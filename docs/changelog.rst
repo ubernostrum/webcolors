@@ -78,6 +78,31 @@ Version 26.12.0
   names used in HTML 4 and CSS 2, and the ``"cyan"`` and ``"magenta"``
   aliases did not appear until CSS 3.
 
+* Expanded guarantee: converting from integer to percentage RGB
+  values, as in functions like :func:`~webcolors.rgb_to_rgb_percent`,
+  has always required choosing one percentage value to return from
+  among many that would convert back to the given integer. Previously,
+  a handful of values had hard-coded precise results here to match
+  browser behavior (such as ensuring integer ``128`` and percentage
+  ``50%`` were each other's canonical equivalents), and the rest
+  handled by arithmetic conversion and rounding. Now, the set of
+  hard-coded values is expanded to match browser behavior on all
+  multiples of ``6.25%``.
+
+* New guarantee: integer-to-percentage and hex-to-percentage
+  conversion will always return a precise result for the traditional
+  "web-safe" values. For example, ``#336699`` and its integer
+  equivalent ``(51, 102, 153)`` will convert to exactly ``("20%",
+  "40%", "60%")``.
+
+* New guarantee: integer-to-percentage and hex-to-percentage
+  conversion will not return more decimal places than necessary to
+  represent the result. Values which can be represented correctly
+  using only one decimal place now do so (example: integer ``77``
+  converts to ``30.2%``, not ``30.20%``), and values which convert to
+  an exact integer percentage are represented that way (example:
+  integer ``153`` converts to ``60%``, not ``60.00%``).
+
 * Behavior change: converting from percentage to integer RGB values,
   as in functions like :func:`~webcolors.rgb_percent_to_rgb`, often
   requires rounding the percentage (which CSS defines as a real number

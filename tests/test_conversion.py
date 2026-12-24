@@ -177,6 +177,88 @@ def test_rgb_to_hex(triplet: webcolors.IntTuple, hex_value: str):
 
 
 @pytest.mark.parametrize(
+    ["value", "expected"],
+    [
+        (0, "0%"),
+        (16, "6.25%"),
+        (32, "12.5%"),
+        (48, "18.75%"),
+        (64, "25%"),
+        (80, "31.25%"),
+        (96, "37.5%"),
+        (112, "43.75%"),
+        (128, "50%"),
+        (143, "56.25%"),
+        (159, "62.5%"),
+        (175, "68.75%"),
+        (191, "75%"),
+        (207, "81.25%"),
+        (223, "87.5%"),
+        (239, "93.75%"),
+        (255, "100%"),
+    ],
+    ids=[
+        "0x00",
+        "0x10",
+        "0x20",
+        "0x30",
+        "0x40",
+        "0x50",
+        "0x60",
+        "0x70",
+        "0x80",
+        "0x8f",
+        "0x9f",
+        "0xaf",
+        "0xbf",
+        "0xcf",
+        "0xdf",
+        "0xef",
+        "0xff",
+    ],
+)
+def test_integer_to_percent_sixteenths(value: int, expected: str):
+    """
+    _integer_to_percent() correctly handles the
+    one-sixteenth-increment values.
+
+    """
+    assert webcolors._conversion._integer_to_percent(value) == expected
+
+
+@pytest.mark.parametrize(
+    ["value", "expected"],
+    [(0x33, "20%"), (0x66, "40%"), (0x99, "60%"), (0xCC, "80%")],
+    ids=["0x33", "0x66", "0x99", "0xcc"],
+)
+def test_integer_to_percent_websafe(value: int, expected: str):
+    """
+    _integer_to_percent() correctly handles the web-safe color values.
+
+    """
+    assert webcolors._conversion._integer_to_percent(value) == expected
+
+
+@pytest.mark.parametrize(
+    ["value", "expected"],
+    [
+        (204, "80%"),
+        (77, "30.2%"),
+        (210, "82.35%"),
+    ],
+    ids=["exact-integer", "one-decimal-place", "two-decimal-places"],
+)
+def test_integer_to_percent_rounding(value: int, expected: str):
+    """
+    _integer_to_percent() rounds correctly, normalizing to zero,
+    one, or two decimal places depending on what is needed to represent
+    the result.
+
+    """
+    assert webcolors._conversion._integer_to_percent(value) == expected
+
+
+@pytest.mark.parametrize(
     ["triplet", "percent_triplet"],
     [
         ((255, 255, 255), ("100%", "100%", "100%")),

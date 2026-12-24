@@ -104,18 +104,12 @@ functions.
 Why aren't ``rgb_to_rgb_percent()`` and ``rgb_percent_to_rgb()`` precise?
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-This is due to limitations in the representation of floating-point numbers in
-programming languages. Python, like many programming languages, uses `IEEE
-floating-point <https://en.wikipedia.org/wiki/IEEE_754>`_, which is inherently
-imprecise for some values. This imprecision only appears when converting
-between integer and percentage ``rgb()`` triplets, as in
-:func:`~webcolors.rgb_to_rgb_percent` and
-:func:`~webcolors.rgb_percent_to_rgb`.
-
-To work around this, some common values (255, 128, 64, 32, 16 and 0) are
-handled as special cases, with hard-coded precise results. For all other
-values, conversion to percentage ``rgb()`` triplet uses a standard Python
-:class:`float`, rounding the result to two decimal places.
+CSS allows any real-number value in a percentage, which means conversion to and from
+integer can never be perfectly precise. To work around this, ``webcolors`` hard-codes
+some special-case values to have precise results, and will also return precise results
+for percentage values that can be represented as an integral or with only one decimal
+place. For all other values, ``webcolors`` performs a simple arithmetic conversion and
+rounds the result to two decimal places.
 
 See :ref:`the conformance documentation <conformance>` for details on how this
 affects testing.

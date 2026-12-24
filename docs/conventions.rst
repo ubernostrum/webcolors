@@ -65,9 +65,9 @@ percentage ``rgb()`` triplets, but three types of
 return an integer or percentage ``rgb()`` triplet, or an HTML5 simple color,
 will return values of these types.
 
-Internally, Python :class:`float` is used in some conversions to and from the
-triplet representations; for each function which may have the precision of its
-results affected by this, a note is provided in the documentation.
+Internally, rounding is used in some conversions to and from the triplet
+representations; for each function which may have the precision of its results
+affected by this, a note is provided in the documentation.
 
 For colors specified via ``rgb()`` triplets, values contained in the triplets
 will be normalized in accordance with CSS clipping rules:

@@ -109,29 +109,16 @@ converts to the corresponding value in the other format. Thus, it is possible
 to be confident that ``webcolors`` provides correct conversions between all
 possible color values in those formats.
 
-Testing the correctness of conversion to and from percentage ``rgb()``,
-however, is more difficult, and a full test is not provided, for two reasons:
+Fully testing the correctness of conversion to and from percentage ``rgb()``,
+however, is impossible, because CSS defines percentage color values to be real
+numbers, and the set of reals in the range 0.0 to 100.0 is uncountably
+infinite. For the same reason, integer and percentage do not have a simple
+bijective mapping, and choices must be made when converting between them.
 
-1. Because percentage ``rgb()`` values can make use of floating-point values,
-   and because standard floating-point types in most common programming
-   languages (Python included) are inherently imprecise, exact verification is
-   not possible.
-
-2. The only rigorous definition of the format of a percentage value is in CSS 2,
-   `which declares a percentage to be
-   <http://www.w3.org/TR/CSS2/syndata.html#percentage-units>`_ "a ``<number>``
-   immediately followed by '%'". `The CSS 2 definition of a number
-   <http://www.w3.org/TR/CSS2/syndata.html#value-def-number>`_ places no limit
-   on the length past the decimal point, and appears to be declaring any real
-   number as a valid value, though percentage triplets clip their inputs to the
-   range 0.0-100.0. As the subset of reals in the range 0.0 to 100.0 is
-   uncountably infinite, testing all legal values is not possible on current
-   hardware in any reasonable amount of time.
-
-Since precise correctness and completeness are not achievable, ``webcolors``
-instead aims to achieve *consistency* in conversions. Specifically, the
-``full_colors.py`` test generates all 16,777,216 integer ``rgb()`` triplets,
-and for each such triplet ``t`` verifies that the following assertion holds:
+So ``webcolors`` aims to achieve *consistency* in integer/percentage conversions
+rather than (impossible) completeness. Specifically, the ``full_colors.py`` test
+generates all 16,777,216 integer ``rgb()`` triplets, and for each such triplet
+``t`` verifies that the following assertion holds:
 
 .. code-block:: python
 
