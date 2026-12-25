@@ -612,4 +612,4 @@ def test_percent_to_integer(value: str, result: int):
     including rounding according to CSS' rules.
 
     """
-    assert webcolors._normalization._percent_to_integer(value) == result
+    assert webcolors._conversion._percent_to_integer(value) == result

@@ -9,7 +9,6 @@ import decimal
 
 from ._definitions import CSS4, _get_hex_to_name_map, _get_name_to_hex_map
 from ._normalization import (
-    _percent_to_integer,
     normalize_hex,
     normalize_integer_triplet,
     normalize_percent_triplet,
@@ -411,6 +410,26 @@ def rgb_percent_to_hex(rgb_percent_triplet: PercentTuple) -> str:
     """
     return rgb_to_hex(
         rgb_percent_to_rgb(normalize_percent_triplet(rgb_percent_triplet))
+    )
+
+
+def _percent_to_integer(percent: str) -> int:
+    """
+    Internal helper for converting a percentage value to an integer between 0 and
+    255 inclusive.
+
+    """
+    decimal_value = decimal.Decimal(percent.split("%")[0]) / 100 * 255
+    # CSS Values and Units Level 4, section 5.2, states that when rounding to the
+    # nearest integer, ties round toward positive infinity.
+    return int(
+        decimal_value.to_integral_value(
+            rounding=(
+                decimal.ROUND_HALF_UP
+                if not decimal_value.is_signed()
+                else decimal.ROUND_HALF_DOWN
+            )
+        )
     )
 
 
