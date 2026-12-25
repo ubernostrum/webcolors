@@ -124,7 +124,7 @@ def hex_to_name(hex_value: str, spec: str = CSS4) -> str:
        colors. This function will always return the variant spelled ``"gray"`` (such as
        ``"lightgray"`` instead of ``"lightgrey"``). CSS 3 also introduced ``"cyan"`` as
        an alias for ``"aqua"`` and ``"magenta"`` as an alias for ``"fuchsia"``. This
-       function will always return ``"aqua"`` and ``"fuchisa"``. See :ref:`the
+       function will always return ``"aqua"`` and ``"fuchsia"``. See :ref:`the
        documentation on name conventions <color-name-conventions>` for details.
 
     Examples:
@@ -223,7 +223,7 @@ def rgb_to_name(rgb_triplet: IntTuple, spec: str = CSS4) -> str:
        colors. This function will always return the variant spelled ``"gray"`` (such as
        ``"lightgray"`` instead of ``"lightgrey"``). CSS 3 also introduced ``"cyan"`` as
        an alias for ``"aqua"`` and ``"magenta"`` as an alias for ``"fuchsia"``. This
-       function will always return ``"aqua"`` and ``"fuchisa"``. See :ref:`the
+       function will always return ``"aqua"`` and ``"fuchsia"``. See :ref:`the
        documentation on name conventions <color-name-conventions>` for details.
 
     Examples:
@@ -363,7 +363,7 @@ def rgb_percent_to_name(rgb_percent_triplet: PercentTuple, spec: str = CSS4) -> 
        colors. This function will always return the variant spelled ``"gray"`` (such as
        ``"lightgray"`` instead of ``"lightgrey"``). CSS 3 also introduced ``"cyan"`` as
        an alias for ``"aqua"`` and ``"magenta"`` as an alias for ``"fuchsia"``. This
-       function will always return ``"aqua"`` and ``"fuchisa"``. See :ref:`the
+       function will always return ``"aqua"`` and ``"fuchsia"``. See :ref:`the
        documentation on name conventions <color-name-conventions>` for details.
 
     Examples:
