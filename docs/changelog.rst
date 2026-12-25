@@ -78,6 +78,11 @@ Version 26.12.0
   names used in HTML 4 and CSS 2, and the ``"cyan"`` and ``"magenta"``
   aliases did not appear until CSS 3.
 
+* Behavior change: percentage normalization is now more
+  precise. Internally, the normalization has switched from using
+  :class:`float` to :class:`~decimal.Decimal`, allowing precise
+  and canonical representations.
+
 * Expanded guarantee: converting from integer to percentage RGB
   values, as in functions like :func:`~webcolors.rgb_to_rgb_percent`,
   has always required choosing one percentage value to return from
