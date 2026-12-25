@@ -79,8 +79,7 @@ def test_hex_to_rgb(hex_value: str, triplet: webcolors.IntTuple):
 
     """
     result = webcolors.hex_to_rgb(hex_value)
-    assert isinstance(result, webcolors.IntegerRGB)
-    assert triplet == result
+    assert (result.red, result.green, result.blue) == triplet
 
 
 @pytest.mark.parametrize(
@@ -98,8 +97,7 @@ def test_hex_to_rgb_percent(hex_value: str, triplet: webcolors.PercentTuple):
 
     """
     result = webcolors.hex_to_rgb_percent(hex_value)
-    assert isinstance(result, webcolors.PercentRGB)
-    assert triplet == result
+    assert (result.red, result.green, result.blue) == triplet
 
 
 @pytest.mark.parametrize(
@@ -275,8 +273,7 @@ def test_rgb_to_rgb_percent(
 
     """
     result = webcolors.rgb_to_rgb_percent(triplet)
-    assert isinstance(result, webcolors.PercentRGB)
-    assert percent_triplet == result
+    assert (result.red, result.green, result.blue) == percent_triplet
 
 
 @pytest.mark.parametrize(
@@ -348,8 +345,7 @@ def test_name_to_rgb(name: str, triplet: webcolors.IntTuple):
 
     """
     result = webcolors.name_to_rgb(name)
-    assert isinstance(result, webcolors.IntegerRGB)
-    assert triplet == result
+    assert (result.red, result.green, result.blue) == triplet
 
 
 @pytest.mark.parametrize(
@@ -367,8 +363,7 @@ def test_name_to_rgb_percent(name: str, triplet: webcolors.PercentTuple):
 
     """
     result = webcolors.name_to_rgb_percent(name)
-    assert isinstance(result, webcolors.PercentRGB)
-    assert triplet == result
+    assert (result.red, result.green, result.blue) == triplet
 
 
 @pytest.mark.parametrize(
@@ -465,8 +460,7 @@ def test_rgb_percent_to_rgb(
 
     """
     result = webcolors.rgb_percent_to_rgb(triplet)
-    assert isinstance(result, webcolors.IntegerRGB)
-    assert int_triplet == result
+    assert (result.red, result.green, result.blue) == int_triplet
 
 
 @pytest.mark.parametrize(

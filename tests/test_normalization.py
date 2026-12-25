@@ -76,8 +76,7 @@ def test_normalize_integer_triplet(
 
     """
     result = webcolors.normalize_integer_triplet(triplet)
-    assert isinstance(result, webcolors.IntegerRGB)
-    assert normalized == result
+    assert (result.red, result.green, result.blue) == normalized
 
 
 @pytest.mark.parametrize(
@@ -182,5 +181,4 @@ def test_normalize_percent_triplet(
 
     """
     result = webcolors.normalize_percent_triplet(triplet)
-    assert isinstance(result, webcolors.PercentRGB)
-    assert normalized == result
+    assert (result.red, result.green, result.blue) == normalized

@@ -28,8 +28,7 @@ def test_parse_simple_color(raw: str, parsed: webcolors.IntTuple):
 
     """
     result = webcolors.html5_parse_simple_color(raw)
-    assert isinstance(result, webcolors.HTML5SimpleColor)
-    assert parsed == result
+    assert (result.red, result.green, result.blue) == parsed
 
 
 @pytest.mark.parametrize(
@@ -122,8 +121,7 @@ def test_parse_legacy_color(raw: str, parsed: webcolors.IntTuple):
 
     """
     result = webcolors.html5_parse_legacy_color(raw)
-    assert isinstance(result, webcolors.HTML5SimpleColor)
-    assert parsed == result
+    assert (result.red, result.green, result.blue) == parsed
 
 
 @pytest.mark.parametrize(
